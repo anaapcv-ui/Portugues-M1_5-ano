@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 Jogo Verdadeiro ou Falso - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #10b981 0%, #2563eb 55%, #7c3aed 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 720px; margin: 0 auto; }
+.header { background: white; border-radius: 22px; padding: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 20px; border: 5px solid #10b981; }
+.header h1 { color: #10b981; font-size: 1.9em; margin-bottom: 6px; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.header .subtitulo { color: #555; font-size: 1.05em; }
+.controle { font-size: 2.8em; display: inline-block; animation: pula 1.5s infinite; }
+@keyframes pula { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.placar { background: white; border-radius: 16px; padding: 14px 20px; margin-bottom: 18px; display: flex; justify-content: space-around; box-shadow: 0 5px 15px rgba(0,0,0,0.12); font-weight: 700; color: #1e3a8a; }
+.placar .item { text-align: center; }
+.placar .num { font-size: 1.5em; color: #10b981; font-family: 'Baloo 2', cursive; }
+
+.barra-fundo { background: rgba(255,255,255,0.4); border-radius: 12px; height: 16px; overflow: hidden; margin-bottom: 18px; }
+.barra-cheia { background: linear-gradient(90deg, #10b981, #f59e0b); height: 100%; width: 0%; transition: width 0.4s; border-radius: 12px; }
+
+.tela-inicio, .tela-jogo, .tela-fim { background: white; border-radius: 22px; padding: 28px 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.18); text-align: center; }
+.tela-jogo, .tela-fim { display: none; }
+.tela-inicio p { color: #555; font-size: 1.05em; line-height: 1.6; margin-bottom: 20px; }
+
+.btn-grande { padding: 16px 36px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 28px; font-size: 1.2em; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: transform 0.25s; font-family: 'Baloo 2', cursive; }
+.btn-grande:hover { transform: scale(1.06); }
+
+.contador-q { color: #7c3aed; font-weight: 700; margin-bottom: 14px; font-size: 1.05em; }
+.frase-card { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border-radius: 16px; padding: 26px 20px; font-size: 1.25em; font-weight: 600; color: #333; line-height: 1.5; margin-bottom: 20px; min-height: 110px; display: flex; align-items: center; justify-content: center; border: 3px solid #8b5cf6; font-family: 'Baloo 2', cursive; }
+
+.botoes-vf { display: flex; gap: 14px; }
+.btn-vf { flex: 1; padding: 18px; border: none; border-radius: 16px; font-size: 1.15em; font-weight: 700; cursor: pointer; color: white; transition: transform 0.2s; font-family: 'Baloo 2', cursive; }
+.btn-vf.verdadeiro { background: linear-gradient(135deg, #10b981, #059669); }
+.btn-vf.falso { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.btn-vf:hover:not(:disabled) { transform: scale(1.04); }
+.btn-vf:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.explicacao { margin-top: 18px; padding: 16px; border-radius: 14px; font-weight: 600; display: none; line-height: 1.55; }
+.explicacao.mostra { display: block; animation: aparece 0.3s; }
+@keyframes aparece { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.explicacao.acerto { background: #d1fae5; color: #059669; }
+.explicacao.erro { background: #fee2e2; color: #dc2626; }
+
+.tela-fim .emoji-fim { font-size: 3.5em; }
+.tela-fim h2 { color: #7c3aed; font-size: 1.8em; margin: 10px 0; font-family: 'Baloo 2', cursive; }
+.tela-fim .resultado { font-size: 1.3em; color: #333; margin: 10px 0; font-weight: 600; }
+.tela-fim .estrelas-fim { font-size: 2.5em; margin: 12px 0; }
+.tela-fim .mensagem { color: #555; font-size: 1.05em; margin-bottom: 18px; line-height: 1.5; }
+
+.rodape-nav { text-align: center; margin-top: 18px; }
+.btn-voltar { display: inline-block; margin: 6px; padding: 11px 24px; background: white; color: #10b981; border: none; border-radius: 22px; font-weight: 700; font-size: 0.98em; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-family: 'Baloo 2', cursive; }
+
+@media (max-width: 600px) { .header h1 { font-size: 1.5em; } .frase-card { font-size: 1.1em; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="controle">🎮</span>
+    <h1>Verdadeiro ou Falso</h1>
+    <div class="subtitulo">5º ano — Treine com o Esquadrão das Palavras!</div>
+  </div>
+
+  <div class="placar">
+    <div class="item"><div class="num" id="placar-acertos">0</div>acertos</div>
+    <div class="item"><div class="num" id="placar-rodada">0/12</div>rodada</div>
+    <div class="item"><div class="num" id="placar-estrelas">⭐</div>estrelas</div>
+  </div>
+
+  <div class="barra-fundo"><div class="barra-cheia" id="barra"></div></div>
+
+  <div class="tela-inicio" id="tela-inicio">
+    <p>🦸 Pronto para o desafio, herói?<br>São <strong>12 frases sorteadas</strong> sobre toda a matéria. Você decide se cada uma é <strong>Verdadeira</strong> ou <strong>Falsa</strong> — e descobre o porquê na hora!</p>
+    <button class="btn-grande" onclick="iniciar()">▶️ Começar o Jogo!</button>
+  </div>
+
+  <div class="tela-jogo" id="tela-jogo">
+    <div class="contador-q" id="contador-q">Frase 1 de 12</div>
+    <div class="frase-card" id="frase-card">...</div>
+    <div class="botoes-vf">
+      <button class="btn-vf verdadeiro" id="btn-v" onclick="responder(true)">✅ Verdadeiro</button>
+      <button class="btn-vf falso" id="btn-f" onclick="responder(false)">❌ Falso</button>
+    </div>
+    <div class="explicacao" id="explicacao"></div>
+  </div>
+
+  <div class="tela-fim" id="tela-fim">
+    <div class="emoji-fim" id="emoji-fim">🎉</div>
+    <h2 id="titulo-fim">Muito bem!</h2>
+    <div class="estrelas-fim" id="estrelas-fim">⭐⭐⭐⭐</div>
+    <div class="resultado" id="resultado-fim">Você acertou 10 de 12 (83%)</div>
+    <div class="mensagem" id="mensagem-fim"></div>
+    <button class="btn-grande" onclick="iniciar()">🔄 Jogar de Novo</button>
+  </div>
+
+  <div class="rodape-nav">
+    <a href="index.html" class="btn-voltar">🏠 Início</a>
+    <a href="simulado_portugues.html" class="btn-voltar">📝 Ir para o Simulado</a>
+  </div>
+</div>
+
+<script>
+const banco = [
+  {f:'Numa história em quadrinhos, as falas dos personagens aparecem dentro de balões.', v:true, e:'Verdadeiro! As falas vêm sempre nos balões de fala.'},
+  {f:'Onomatopeia é uma palavra que imita um som, como POW! e GRRRR!', v:true, e:'Verdadeiro! Ela dá o som da cena.'},
+  {f:'Toda história em quadrinhos precisa ter um narrador.', v:false, e:'Falso! O narrador pode existir, mas não é obrigatório.'},
+  {f:'O cartum conta uma história longa em vários quadros.', v:false, e:'Falso! O cartum mostra só UMA cena. Quem conta história em vários quadros é a HQ.'},
+  {f:'A onomatopeia costuma aparecer fora do balão, em letras grandes.', v:true, e:'Verdadeiro! Ela fica destacada para dar força à cena.'},
+  {f:'"Este" é usado para algo que está perto de quem fala.', v:true, e:'Verdadeiro! Este/esta = perto de quem fala.'},
+  {f:'"Aquele" é usado para algo que está perto de quem fala.', v:false, e:'Falso! "Aquele" é para algo LONGE dos dois.'},
+  {f:'"Esse/essa" indica algo que está perto de quem ouve.', v:true, e:'Verdadeiro! Esse/essa = perto de quem escuta.'},
+  {f:'"Alguém" e "ninguém" são pronomes indefinidos.', v:true, e:'Verdadeiro! Eles falam de pessoas de forma vaga.'},
+  {f:'Pronomes indefinidos servem para fazer perguntas.', v:false, e:'Falso! Quem faz pergunta é o interrogativo. O indefinido fala de forma vaga.'},
+  {f:'"Tudo", "nada" e "alguns" são exemplos de pronomes indefinidos.', v:true, e:'Verdadeiro! Todos indicam quantidade ou identidade imprecisa.'},
+  {f:'"Quem", "qual" e "quantos" são pronomes interrogativos.', v:true, e:'Verdadeiro! Eles servem para perguntar.'},
+  {f:'Os pronomes interrogativos costumam aparecer no início da pergunta.', v:true, e:'Verdadeiro! Eles iniciam a pergunta.'},
+  {f:'"Aquela" é um pronome interrogativo.', v:false, e:'Falso! "Aquela" é demonstrativo (mostra posição).'},
+  {f:'Em "Há três dias choveu", a palavra "há" indica tempo passado.', v:true, e:'Verdadeiro! Dá para trocar por "Faz três dias".'},
+  {f:'Em "Há um peixe no aquário", a palavra "há" significa existir.', v:true, e:'Verdadeiro! Dá para trocar por "Tem um peixe".'},
+  {f:'"Vou a escola" usa "a" para indicar direção ou lugar.', v:true, e:'Verdadeiro! "A" indica direção, lugar ou futuro.'},
+  {f:'O certo é escrever "há muitos anos atrás".', v:false, e:'Falso! "Há" já é passado. O certo é só "há muitos anos".'},
+  {f:'Se eu posso trocar a palavra por "tem" ou "faz", devo usar "há" (com H).', v:true, e:'Verdadeiro! Esse é o macete de ouro.'},
+  {f:'"Daqui a dois dias" usa "a" para indicar algo que vai acontecer (futuro).', v:true, e:'Verdadeiro! "A" também indica futuro.'}
+];
+
+let fila=[], idx=0, acertos=0;
+function embaralhar(a){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function iniciar(){
+  fila = embaralhar(banco).slice(0,12);
+  idx=0; acertos=0;
+  document.getElementById('tela-inicio').style.display='none';
+  document.getElementById('tela-fim').style.display='none';
+  document.getElementById('tela-jogo').style.display='block';
+  document.getElementById('placar-acertos').textContent='0';
+  document.getElementById('placar-estrelas').textContent='⭐';
+  mostrar();
+}
+function mostrar(){
+  const q=fila[idx];
+  document.getElementById('frase-card').textContent=q.f;
+  document.getElementById('contador-q').textContent=`Frase ${idx+1} de 12`;
+  document.getElementById('placar-rodada').textContent=`${idx+1}/12`;
+  document.getElementById('barra').style.width=(idx/12*100)+'%';
+  const exp=document.getElementById('explicacao'); exp.className='explicacao';
+  document.getElementById('btn-v').disabled=false;
+  document.getElementById('btn-f').disabled=false;
+}
+function responder(resp){
+  const q=fila[idx];
+  document.getElementById('btn-v').disabled=true;
+  document.getElementById('btn-f').disabled=true;
+  const exp=document.getElementById('explicacao');
+  if(resp===q.v){ acertos++; exp.className='explicacao acerto mostra'; exp.innerHTML='✅ <strong>Certo!</strong> '+q.e; }
+  else { exp.className='explicacao erro mostra'; exp.innerHTML='❌ <strong>Ops!</strong> '+q.e; }
+  document.getElementById('placar-acertos').textContent=acertos;
+  document.getElementById('barra').style.width=((idx+1)/12*100)+'%';
+  setTimeout(()=>{ idx++; if(idx<12) mostrar(); else fim(); }, 2200);
+}
+function fim(){
+  document.getElementById('tela-jogo').style.display='none';
+  document.getElementById('tela-fim').style.display='block';
+  const pct=Math.round(acertos/12*100);
+  let emoji,titulo,estrelas,msg;
+  if(pct>=90){ emoji='🏆🎉🌟'; titulo='Incrível!'; estrelas='⭐⭐⭐⭐⭐'; msg='Você é mesmo um super-herói das palavras!'; }
+  else if(pct>=70){ emoji='🎉😄'; titulo='Muito bem!'; estrelas='⭐⭐⭐⭐'; msg='Está quase lá! Mais um pouquinho de treino e você arrasa.'; }
+  else if(pct>=50){ emoji='👍😊'; titulo='Bom trabalho!'; estrelas='⭐⭐⭐'; msg='Vale revisar o Resumo e jogar de novo. Você consegue!'; }
+  else { emoji='💪📚'; titulo='Continue treinando!'; estrelas='⭐⭐'; msg='Que tal dar uma olhada na Leitura Guiada e tentar de novo?'; }
+  document.getElementById('emoji-fim').textContent=emoji;
+  document.getElementById('titulo-fim').textContent=titulo;
+  document.getElementById('estrelas-fim').textContent=estrelas;
+  document.getElementById('resultado-fim').textContent=`Você acertou ${acertos} de 12 (${pct}%)`;
+  document.getElementById('mensagem-fim').textContent=msg;
+  document.getElementById('placar-estrelas').textContent=estrelas.length/1;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧠 Mapa Mental - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #7c3aed 0%, #2563eb 50%, #f59e0b 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 1050px; margin: 0 auto; }
+.header { background: white; border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 22px; border: 5px solid #f59e0b; }
+.header h1 { color: #7c3aed; font-size: 2em; margin-bottom: 8px; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.header .subtitulo { color: #555; font-size: 1.1em; }
+.cerebro { font-size: 3em; display: inline-block; animation: pulsa 2s infinite; }
+@keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+.legenda-clique { background: white; padding: 14px 18px; border-radius: 14px; margin-bottom: 20px; color: #2563eb; font-weight: 600; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.legenda-clique::before { content: "👆 "; }
+
+/* Card central / resumão */
+.card-central { background: linear-gradient(135deg, #1e3a8a, #7c3aed); color: white; border-radius: 22px; padding: 26px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.card-central h2 { font-family: 'Baloo 2', cursive; font-size: 1.5em; margin-bottom: 16px; text-align: center; }
+.trilha-temas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tema-pill { background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.5); padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.95em; }
+
+.grade-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 22px; }
+.card { background: white; border-radius: 20px; padding: 22px; box-shadow: 0 8px 22px rgba(0,0,0,0.15); border-top: 7px solid; transition: transform 0.25s; cursor: pointer; }
+.card:hover { transform: translateY(-5px); }
+.card.c1 { border-color: #ef4444; }
+.card.c2 { border-color: #f59e0b; }
+.card.c3 { border-color: #10b981; }
+.card.c4 { border-color: #2563eb; }
+.card.c5 { border-color: #8b5cf6; }
+.card.c6 { border-color: #ec4899; }
+.card-emoji { font-size: 2.8em; text-align: center; }
+.card-titulo { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.25em; color: #333; text-align: center; margin: 6px 0 10px; }
+.card-resumo { color: #555; font-size: 0.98em; line-height: 1.55; text-align: center; }
+.card-resumo strong { color: #7c3aed; }
+.btn-ver-mais { display: block; margin: 14px auto 0; padding: 9px 20px; background: linear-gradient(135deg, #7c3aed, #2563eb); color: white; border: none; border-radius: 20px; font-weight: 700; font-size: 0.95em; cursor: pointer; font-family: 'Baloo 2', cursive; }
+.card-detalhes { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+.card.aberto .card-detalhes { max-height: 2000px; margin-top: 14px; }
+.card-detalhes h4 { color: #1e3a8a; margin: 12px 0 6px; font-size: 1.02em; }
+.card-detalhes ul { list-style: none; padding-left: 0; }
+.card-detalhes li { background: #f3f4f6; padding: 6px 11px; border-radius: 8px; margin-bottom: 5px; font-size: 0.92em; }
+.card-detalhes li strong { color: #7c3aed; }
+.exemplo-mini { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-size: 0.92em; }
+
+/* Mini-quiz */
+.mini-quiz { background: #eff6ff; border-radius: 12px; padding: 14px; margin-top: 12px; border: 2px dashed #2563eb; }
+.mini-quiz h5 { color: #2563eb; margin-bottom: 10px; font-size: 1em; font-family: 'Baloo 2', cursive; }
+.mini-quiz h5::before { content: "🎯 "; }
+.mini-pergunta-texto { font-weight: 600; color: #333; margin-bottom: 10px; font-size: 0.95em; line-height: 1.45; }
+.mini-opcoes { display: flex; flex-direction: column; gap: 7px; }
+.mini-opcao { background: white; border: 2px solid #ddd; padding: 9px 12px; border-radius: 8px; cursor: pointer; transition: all 0.25s; text-align: left; font-size: 0.92em; font-family: inherit; }
+.mini-opcao:hover:not(:disabled) { border-color: #2563eb; background: #dbeafe; }
+.mini-opcao:disabled { cursor: not-allowed; }
+.mini-opcao.certa { background: #10b981; color: white; border-color: #10b981; }
+.mini-opcao.errada { background: #ef4444; color: white; border-color: #ef4444; }
+.mini-feedback { margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-weight: 600; display: none; font-size: 0.9em; line-height: 1.4; }
+.mini-feedback.mostra { display: block; }
+.mini-feedback.acerto { background: #d1fae5; color: #059669; }
+.mini-feedback.erro { background: #fee2e2; color: #dc2626; }
+
+.rodape-nav { text-align: center; margin-top: 10px; }
+.btn-voltar { display: inline-block; padding: 12px 26px; background: white; color: #7c3aed; border: none; border-radius: 22px; font-weight: 700; font-size: 1em; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-family: 'Baloo 2', cursive; }
+
+@media (max-width: 600px) { .header h1 { font-size: 1.5em; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="cerebro">🧠</span>
+    <h1>Mapa Mental de Português</h1>
+    <div class="subtitulo">5º ano — Unidade 4: Ação em Quadrinhos</div>
+  </div>
+
+  <div class="legenda-clique">Toque em "Ver mais" em cada card para abrir os detalhes e responder um mini-quiz!</div>
+
+  <div class="card-central">
+    <h2>🦸 Resumão da Prova — Tudo que cai!</h2>
+    <div class="trilha-temas">
+      <span class="tema-pill">💥 Histórias em Quadrinhos</span>
+      <span class="tema-pill">👉 Pron. Demonstrativos</span>
+      <span class="tema-pill">🤷 Pron. Indefinidos</span>
+      <span class="tema-pill">❓ Pron. Interrogativos</span>
+      <span class="tema-pill">⏳ Uso de "Há"</span>
+      <span class="tema-pill">➡️ Uso de "A"</span>
+    </div>
+  </div>
+
+  <div class="grade-cards">
+
+    <div class="card c1" data-card="1">
+      <div class="card-emoji">💥</div>
+      <div class="card-titulo">Histórias em Quadrinhos</div>
+      <div class="card-resumo"><strong>Imagem + texto</strong> contando uma história, quadro a quadro. Falas em <strong>balões</strong>.</div>
+      <button class="btn-ver-mais" onclick="event.stopPropagation(); expandir(1)">Ver mais 👁️</button>
+      <div class="card-detalhes">
+        <h4>📌 Características da HQ</h4>
+        <ul>
+          <li><strong>Balão de fala</strong> = o que o personagem diz</li>
+          <li><strong>Onomatopeia</strong> = palavra que imita som (POW!, BOOM!)</li>
+          <li><strong>Narrador</strong> = pode existir, mas não é obrigatório</li>
+          <li>Imagem e texto <strong>juntos</strong> formam o sentido</li>
+        </ul>
+        <h4>📌 Cartum (cuidado!)</h4>
+        <div class="exemplo-mini">O cartum mostra só UMA cena com uma crítica e humor. A HQ conta uma história inteira.</div>
+        <div class="mini-quiz">
+          <h5>Mini-Quiz</h5>
+          <div class="mini-pergunta-texto">A palavra "GRRRR" fora do balão é um(a):</div>
+          <div class="mini-opcoes">
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Narrador conta a história. GRRRR imita som.')">Narrador</button>
+            <button class="mini-opcao" onclick="mini(this,true,'✅ Isso! Onomatopeia imita um som.')">Onomatopeia</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Não é título. É onomatopeia.')">Título</button>
+          </div>
+          <div class="mini-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c2" data-card="2">
+      <div class="card-emoji">👉</div>
+      <div class="card-titulo">Pronomes Demonstrativos</div>
+      <div class="card-resumo">Mostram a <strong>posição</strong> das coisas: perto, mais perto ou longe de quem fala.</div>
+      <button class="btn-ver-mais" onclick="event.stopPropagation(); expandir(2)">Ver mais 👁️</button>
+      <div class="card-detalhes">
+        <h4>📌 Os três grupos</h4>
+        <ul>
+          <li><strong>este, esta, isto</strong> = perto de quem FALA 🙋</li>
+          <li><strong>esse, essa, isso</strong> = perto de quem OUVE 👂</li>
+          <li><strong>aquele, aquela, aquilo</strong> = LONGE dos dois 🔭</li>
+        </ul>
+        <div class="exemplo-mini">Macete: "es<strong>T</strong>e" tem T de "<strong>T</strong>ô aqui pertinho de mim".</div>
+        <div class="mini-quiz">
+          <h5>Mini-Quiz</h5>
+          <div class="mini-pergunta-texto">"____ lápis aqui na minha mão." Complete:</div>
+          <div class="mini-opcoes">
+            <button class="mini-opcao" onclick="mini(this,true,'✅ Boa! Perto de quem fala = este.')">Este</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Aquele é para coisa longe.')">Aquele</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Esse é perto de quem ouve.')">Esse</button>
+          </div>
+          <div class="mini-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c3" data-card="3">
+      <div class="card-emoji">🤷</div>
+      <div class="card-titulo">Pronomes Indefinidos</div>
+      <div class="card-resumo">Falam de pessoas/coisas de forma <strong>vaga</strong>, sem dizer exatamente quem ou quanto.</div>
+      <button class="btn-ver-mais" onclick="event.stopPropagation(); expandir(3)">Ver mais 👁️</button>
+      <div class="card-detalhes">
+        <h4>📌 Exemplos comuns</h4>
+        <ul>
+          <li><strong>alguém, ninguém</strong> = pessoa indefinida</li>
+          <li><strong>algo, tudo, nada</strong> = coisa indefinida</li>
+          <li><strong>todos, alguns, muitos, poucos</strong> = quantidade vaga</li>
+          <li><strong>cada, vários, certo, qualquer, outro</strong></li>
+        </ul>
+        <div class="exemplo-mini">"<strong>Alguém</strong> bateu na porta" — não sabemos quem. Isso é ser indefinido!</div>
+        <div class="mini-quiz">
+          <h5>Mini-Quiz</h5>
+          <div class="mini-pergunta-texto">Qual é um pronome indefinido?</div>
+          <div class="mini-opcoes">
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Quem é interrogativo (pergunta).')">Quem</button>
+            <button class="mini-opcao" onclick="mini(this,true,'✅ Isso! Ninguém é indefinido.')">Ninguém</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Aquela é demonstrativo.')">Aquela</button>
+          </div>
+          <div class="mini-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c4" data-card="4">
+      <div class="card-emoji">❓</div>
+      <div class="card-titulo">Pronomes Interrogativos</div>
+      <div class="card-resumo">Servem para <strong>fazer perguntas</strong>. Aparecem no <strong>início</strong> da frase.</div>
+      <button class="btn-ver-mais" onclick="event.stopPropagation(); expandir(4)">Ver mais 👁️</button>
+      <div class="card-detalhes">
+        <h4>📌 Quais são</h4>
+        <ul>
+          <li><strong>quem</strong> = pergunta sobre pessoa</li>
+          <li><strong>qual / quais</strong> = pergunta para escolher</li>
+          <li><strong>quanto, quanta, quantos, quantas</strong> = quantidade</li>
+          <li><strong>que</strong> = "Que história é essa?"</li>
+        </ul>
+        <div class="exemplo-mini">Tem ponto de interrogação <strong>?</strong> e a palavra está no começo? Provavelmente é interrogativo!</div>
+        <div class="mini-quiz">
+          <h5>Mini-Quiz</h5>
+          <div class="mini-pergunta-texto">"____ anos você tem?" Complete:</div>
+          <div class="mini-opcoes">
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Este é demonstrativo.')">Estes</button>
+            <button class="mini-opcao" onclick="mini(this,true,'✅ Boa! Quantos pergunta quantidade.')">Quantos</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Alguns é indefinido.')">Alguns</button>
+          </div>
+          <div class="mini-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c5" data-card="5">
+      <div class="card-emoji">⏳</div>
+      <div class="card-titulo">Uso de "HÁ" (com H)</div>
+      <div class="card-resumo">Indica <strong>tempo passado</strong> ou que algo <strong>existe</strong>. Vem do verbo haver.</div>
+      <button class="btn-ver-mais" onclick="event.stopPropagation(); expandir(5)">Ver mais 👁️</button>
+      <div class="card-detalhes">
+        <h4>📌 Quando usar "há"</h4>
+        <ul>
+          <li><strong>Tempo passado</strong>: "Há três dias choveu" (= faz)</li>
+          <li><strong>Existir</strong>: "Há um peixe" (= tem)</li>
+        </ul>
+        <div class="exemplo-mini">Macete: se troca por <strong>FAZ</strong> ou <strong>TEM</strong>, é "há" com H. E não diga "há anos <strong>atrás</strong>"!</div>
+        <div class="mini-quiz">
+          <h5>Mini-Quiz</h5>
+          <div class="mini-pergunta-texto">"____ dois anos não viajo." Complete:</div>
+          <div class="mini-opcoes">
+            <button class="mini-opcao" onclick="mini(this,true,'✅ Isso! Passado = Há (= faz dois anos).')">Há</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ A sem H é futuro/direção.')">A</button>
+          </div>
+          <div class="mini-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c6" data-card="6">
+      <div class="card-emoji">➡️</div>
+      <div class="card-titulo">Uso de "A" (sem H)</div>
+      <div class="card-resumo">Indica <strong>direção, lugar ou futuro</strong>. Aponta sempre para frente ➡️.</div>
+      <button class="btn-ver-mais" onclick="event.stopPropagation(); expandir(6)">Ver mais 👁️</button>
+      <div class="card-detalhes">
+        <h4>📌 Quando usar "a"</h4>
+        <ul>
+          <li><strong>Direção/lugar</strong>: "Vou a escola"</li>
+          <li><strong>Futuro</strong>: "Daqui a dois dias chego"</li>
+        </ul>
+        <div class="exemplo-mini">Teste: o "a" NÃO pode ser trocado por "faz" nem "tem". "a" = pra frente ➡️ / "há" = pra trás ⬅️.</div>
+        <div class="mini-quiz">
+          <h5>Mini-Quiz</h5>
+          <div class="mini-pergunta-texto">"Daqui ____ trinta minutos o almoço fica pronto." Complete:</div>
+          <div class="mini-opcoes">
+            <button class="mini-opcao" onclick="mini(this,true,'✅ Boa! Futuro = a (daqui a 30 min).')">a</button>
+            <button class="mini-opcao" onclick="mini(this,false,'❌ Há é passado. Aqui é futuro.')">há</button>
+          </div>
+          <div class="mini-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rodape-nav">
+    <a href="index.html" class="btn-voltar">🏠 Voltar ao início</a>
+  </div>
+</div>
+
+<script>
+function expandir(n){
+  document.querySelector(`.card[data-card="${n}"]`).classList.toggle('aberto');
+}
+function mini(btn, certo, fbTexto){
+  const quiz = btn.closest('.mini-quiz');
+  if(quiz.querySelector('.mini-opcao:disabled')) return;
+  const ops = quiz.querySelectorAll('.mini-opcao');
+  ops.forEach(o=>o.disabled=true);
+  const fb = quiz.querySelector('.mini-feedback');
+  if(certo){
+    btn.classList.add('certa');
+    fb.className = 'mini-feedback acerto mostra';
+  }else{
+    btn.classList.add('errada');
+    ops.forEach(o=>{ if(o.getAttribute('onclick').includes('true')) o.classList.add('certa'); });
+    fb.className = 'mini-feedback erro mostra';
+  }
+  fb.textContent = fbTexto;
+}
+</script>
+</body>
+</html>

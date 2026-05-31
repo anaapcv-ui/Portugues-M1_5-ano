@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Simulado - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #ef4444 0%, #ec4899 50%, #7c3aed 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 760px; margin: 0 auto; }
+.header { background: white; border-radius: 22px; padding: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 18px; border: 5px solid #ec4899; }
+.header h1 { color: #ec4899; font-size: 1.9em; margin-bottom: 6px; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.header .subtitulo { color: #555; font-size: 1.05em; }
+.lapis { font-size: 2.8em; display: inline-block; animation: escreve 1.8s infinite; }
+@keyframes escreve { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+.intro { background: white; border-radius: 16px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); color: #444; line-height: 1.6; font-size: 0.98em; }
+.intro strong { color: #ec4899; }
+
+.barra-progresso { position: sticky; top: 10px; z-index: 30; background: white; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+.barra-progresso .label { display: flex; justify-content: space-between; font-weight: 700; color: #7c3aed; margin-bottom: 7px; font-size: 0.95em; }
+.barra-fundo { background: #eee; border-radius: 10px; height: 14px; overflow: hidden; }
+.barra-cheia { background: linear-gradient(90deg, #ec4899, #f59e0b); height: 100%; width: 0%; transition: width 0.4s; border-radius: 10px; }
+
+.questao { background: white; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); border-left: 5px solid #ec4899; }
+.questao.faltando { animation: shake 0.4s; border-left-color: #ef4444; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.q-num { font-family: 'Baloo 2', cursive; font-weight: 700; color: #ec4899; font-size: 1.05em; margin-bottom: 6px; }
+.q-texto { font-weight: 600; color: #333; margin-bottom: 12px; line-height: 1.5; }
+.opcao-sim { display: flex; gap: 10px; align-items: flex-start; border: 2px solid #ddd; border-radius: 11px; padding: 11px 13px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-size: 0.98em; }
+.opcao-sim:hover { border-color: #ec4899; background: #fdf2f8; }
+.opcao-sim.sel { background: #fce7f3; border-color: #ec4899; }
+.opcao-sim .letra { font-family: 'Baloo 2', cursive; font-weight: 700; background: #ec4899; color: white; min-width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; flex-shrink: 0; }
+
+.btn-enviar { display: block; width: 100%; padding: 16px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 16px; font-size: 1.15em; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.2); margin-top: 8px; font-family: 'Baloo 2', cursive; }
+.btn-enviar:disabled { background: #ccc; cursor: not-allowed; }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.overlay.mostra { display: flex; }
+.overlay-card { background: white; border-radius: 22px; padding: 28px 22px; text-align: center; max-width: 380px; box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+.overlay-card .emoji-r { font-size: 3em; }
+.overlay-card h2 { color: #ec4899; font-size: 1.7em; margin: 8px 0; font-family: 'Baloo 2', cursive; }
+.overlay-card .nota-r { font-size: 1.3em; font-weight: 700; color: #333; margin: 8px 0; }
+.codigo-box { background: #1e293b; color: #fbbf24; font-family: 'Baloo 2', cursive; font-size: 1.5em; letter-spacing: 2px; border-radius: 12px; padding: 14px; margin: 14px 0; }
+.codigo-box small { display: block; color: #94a3b8; font-size: 0.55em; letter-spacing: 0; margin-top: 5px; font-family: 'Fredoka'; }
+.overlay-card button { padding: 12px 26px; background: #7c3aed; color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-family: 'Baloo 2', cursive; font-size: 1em; }
+
+.resultado-topo { display: none; background: white; border: 3px solid #10b981; border-radius: 16px; padding: 14px; margin-bottom: 14px; text-align: center; }
+.resultado-topo.mostra { display: block; }
+.resultado-topo .nota { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.2em; color: #333; }
+.resultado-topo .cod { color: #ec4899; font-weight: 700; margin-top: 4px; }
+
+.trava { display: none; background: white; border: 3px dashed #7c3aed; border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 14px; }
+.trava.mostra { display: block; }
+.trava h3 { color: #7c3aed; font-family: 'Baloo 2', cursive; margin-bottom: 8px; }
+.trava p { color: #666; font-size: 0.92em; margin-bottom: 12px; line-height: 1.5; }
+.trava input { font-family: 'Baloo 2', cursive; font-size: 1.1em; letter-spacing: 2px; text-align: center; border: 2px solid #7c3aed; border-radius: 10px; padding: 10px; width: 180px; text-transform: uppercase; }
+.trava button { display: block; margin: 12px auto 0; padding: 11px 26px; background: #7c3aed; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: 'Baloo 2', cursive; }
+.trava .erro-cod { color: #ef4444; font-weight: 600; margin-top: 10px; display: none; }
+
+.rodape-nav { text-align: center; margin-top: 16px; }
+.btn-voltar { display: inline-block; margin: 6px; padding: 11px 24px; background: white; color: #ec4899; border: none; border-radius: 22px; font-weight: 700; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-family: 'Baloo 2', cursive; }
+
+@media (max-width: 600px) { .header h1 { font-size: 1.5em; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="lapis">📝</span>
+    <h1>Simulado da Prova</h1>
+    <div class="subtitulo">5º ano — 25 questões · Missão final do Esquadrão!</div>
+  </div>
+
+  <div class="intro">
+    🦸 Este é o <strong>treino final</strong>! São 25 questões sobre histórias em quadrinhos, pronomes (demonstrativos, indefinidos e interrogativos) e os usos de <strong>a / há</strong>. Responda todas com calma e clique em enviar. No fim, aparece um <strong>código</strong> para o adulto liberar o gabarito comentado. Boa sorte!
+  </div>
+
+  <div class="barra-progresso" id="barra-prog">
+    <div class="label"><span id="contador">0 de 25 respondidas</span><span id="pct">0%</span></div>
+    <div class="barra-fundo"><div class="barra-cheia" id="barra"></div></div>
+  </div>
+
+  <div class="resultado-topo" id="resultado-topo">
+    <div class="nota" id="rt-nota"></div>
+    <div class="cod" id="rt-cod"></div>
+  </div>
+
+  <div class="trava" id="trava">
+    <h3>🔒 Gabarito bloqueado</h3>
+    <p>Para ver as respostas comentadas, peça a um adulto. Digite aqui o código que apareceu no resultado, ou o código mágico do adulto.</p>
+    <input type="text" id="input-cod" placeholder="SIM-..." maxlength="12">
+    <button onclick="liberar()">Liberar Gabarito</button>
+    <div class="erro-cod" id="erro-cod">Código incorreto. Peça ajuda ao adulto. 🔑</div>
+    <p style="margin-top:14px;">Depois de liberar, abra o arquivo <strong>Gabarito Comentado</strong> para ver a explicação de cada questão.</p>
+  </div>
+
+  <div id="questoes"></div>
+
+  <button class="btn-enviar" id="btn-enviar" onclick="enviar()" disabled>Responda todas para enviar (0/25)</button>
+
+  <div class="rodape-nav">
+    <a href="index.html" class="btn-voltar">🏠 Início</a>
+    <a href="gabarito_portugues.html" class="btn-voltar">📖 Gabarito Comentado</a>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="overlay-card">
+    <div class="emoji-r" id="ov-emoji">🏆</div>
+    <h2 id="ov-titulo">Excelente!</h2>
+    <div class="nota-r" id="ov-nota">22 de 25</div>
+    <div class="codigo-box" id="ov-cod">SIM-22-AB<small>Mostre este código para o adulto liberar o gabarito</small></div>
+    <button onclick="fecharOverlay()">Continuar 🔓</button>
+  </div>
+</div>
+
+<script>
+// As questões e o gabarito são os MESMOS do arquivo de Gabarito Comentado.
+const questoes = [
+  {p:'Numa história em quadrinhos, as falas dos personagens aparecem geralmente:', o:['Dentro de balões','No rodapé da página','Numa tabela','Numa legenda de jornal'], c:0},
+  {p:'A palavra "BOOM", em letras grandes e fora do balão, é um exemplo de:', o:['Narrador','Onomatopeia','Pronome','Título'], c:1},
+  {p:'"____ caderno aqui na minha mão é seu?" O pronome correto (perto de quem fala) é:', o:['Aquele','Esse','Este','Aquilo'], c:2},
+  {p:'Qual frase tem um pronome INDEFINIDO?', o:['Quem chegou cedo?','Alguém ligou para você.','Aquela casa é azul.','Quantos anos você tem?'], c:1},
+  {p:'"____ você comprou esse livro?" Para perguntar sobre uma pessoa, usamos:', o:['Quem','Este','Algo','Cada'], c:0},
+  {p:'"____ dois anos não viajo para a praia." Complete corretamente:', o:['A','Há','Ah','As'], c:1},
+  {p:'Em "Há muitos animais na floresta", a palavra "há" tem o sentido de:', o:['Existir','Direção','Futuro','Lugar'], c:0},
+  {p:'"A bola está LONGE dos dois meninos." O pronome demonstrativo correto é:', o:['Esta','Essa','Aquela','Isto'], c:2},
+  {p:'Qual destas palavras é um pronome INTERROGATIVO?', o:['Ninguém','Tudo','Qual','Aquele'], c:2},
+  {p:'"O ônibus chega daqui ____ dez minutos." (algo futuro). Complete:', o:['Há','A','Ah','Há de'], c:1},
+  {p:'A principal diferença entre a HQ e o cartum é que o cartum:', o:['Conta uma história longa','Mostra só uma cena com uma crítica','Nunca tem desenhos','Só usa onomatopeias'], c:1},
+  {p:'"Nenhum dos meus amigos veio à festa." A palavra "nenhum" é um pronome:', o:['Interrogativo','Demonstrativo','Indefinido','Não é pronome'], c:2},
+  {p:'"____ menina ali do outro lado da rua é a Flávia?" (longe). Complete:', o:['Esta','Essa','Aquela','Isto'], c:2},
+  {p:'Em qual frase "há" foi usado para indicar TEMPO PASSADO?', o:['Há um gato no telhado','Há comida na geladeira','Há três dias não chove','Há livros na estante'], c:2},
+  {p:'"____ alunos ainda não entregaram o trabalho." Qual indefinido completa bem a frase?', o:['Quem','Certos','Aquele','Este'], c:1},
+  {p:'"____ tempo demora para chegar aqui?" Para perguntar sobre quantidade de tempo, usamos:', o:['Quem','Quanto','Esse','Algo'], c:1},
+  {p:'Qual frase está escrita do jeito CORRETO?', o:['Há dois dias atrás cheguei','Há dois dias cheguei','A dois dias cheguei','Ha dois dias cheguei'], c:1},
+  {p:'"Todos devem participar da atividade." A palavra "todos" é um pronome:', o:['Indefinido','Interrogativo','Demonstrativo','Onomatopeia'], c:0},
+  {p:'Sobre as histórias em quadrinhos, é CORRETO afirmar que:', o:['As imagens só enfeitam o texto','Texto e imagem juntos completam o sentido','Os balões confundem o leitor','A pontuação não importa'], c:1},
+  {p:'Se eu posso trocar a palavra da frase por "tem" ou "faz", devo escrever:', o:['A (sem H)','Há (com H)','Ah','As'], c:1},
+  {p:'"____ livro interessante! Sobre o que ele fala?" Que pronome interrogativo inicia a pergunta?', o:['Que','Nada','Aquele','Cada'], c:0},
+  {p:'"Me empresta ____ tubo de cola que está aí com você?" Complete (perto de quem ouve):', o:['este','esse','aquele','aquilo'], c:1},
+  {p:'Em "Daqui a cem anos saberei a resposta", a expressão "daqui a" indica:', o:['Tempo passado','Tempo futuro','Lugar fixo','Existência'], c:1},
+  {p:'"____ pessoas estão inscritas na competição de desenho?" Complete com o interrogativo certo:', o:['Quantas','Essas','Algumas','Nenhumas'], c:0},
+  {p:'Numa HQ, quando aparece um texto explicando a cena sem ser fala de personagem, esse papel é do:', o:['Balão de grito','Narrador','Cartum','Til'], c:1}
+];
+
+let respostas = {};
+let codigoCorreto = '';
+
+function montar(){
+  const cont = document.getElementById('questoes');
+  const letras = ['A','B','C','D'];
+  questoes.forEach((q, i)=>{
+    let ops = '';
+    q.o.forEach((op, oi)=>{
+      ops += `<div class="opcao-sim" id="op-${i}-${oi}" onclick="selecionar(${i},${oi})"><span class="letra">${letras[oi]}</span><span>${op}</span></div>`;
+    });
+    const div = document.createElement('div');
+    div.className = 'questao';
+    div.id = 'q-'+i;
+    div.innerHTML = `<div class="q-num">Questão ${i+1}</div><div class="q-texto">${q.p}</div>${ops}`;
+    cont.appendChild(div);
+  });
+}
+function selecionar(qi, oi){
+  respostas[qi] = oi;
+  document.querySelectorAll(`#q-${qi} .opcao-sim`).forEach(o=>o.classList.remove('sel'));
+  document.getElementById(`op-${qi}-${oi}`).classList.add('sel');
+  atualizar();
+}
+function atualizar(){
+  const n = Object.keys(respostas).length;
+  const pct = Math.round(n/25*100);
+  document.getElementById('contador').textContent = `${n} de 25 respondidas`;
+  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('barra').style.width = pct+'%';
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = n<25;
+  btn.textContent = n<25 ? `Responda todas para enviar (${n}/25)` : 'Enviar Respostas! ✅';
+}
+function gerarCodigo(acertos){
+  const cons='BCDFGHJKLMNPQRSTVWXYZ', vog='AEU';
+  const l1=cons[Math.floor(Math.random()*cons.length)];
+  const l2=vog[Math.floor(Math.random()*vog.length)];
+  return `SIM-${acertos}-${l1}${l2}`;
+}
+function enviar(){
+  if(Object.keys(respostas).length<25){
+    for(let i=0;i<25;i++){ if(respostas[i]===undefined){ const el=document.getElementById('q-'+i); el.classList.add('faltando'); setTimeout(()=>el.classList.remove('faltando'),500); } }
+    return;
+  }
+  let acertos=0;
+  questoes.forEach((q,i)=>{ if(respostas[i]===q.c) acertos++; });
+  const pct=Math.round(acertos/25*100);
+  codigoCorreto = gerarCodigo(acertos);
+  let emoji,titulo;
+  if(pct>=80){ emoji='🏆'; titulo='Excelente!'; }
+  else if(pct>=64){ emoji='👏'; titulo='Bom trabalho!'; }
+  else if(pct>=40){ emoji='📚'; titulo='Quase lá!'; }
+  else { emoji='💪'; titulo='Não desista!'; }
+  document.getElementById('ov-emoji').textContent=emoji;
+  document.getElementById('ov-titulo').textContent=titulo;
+  document.getElementById('ov-nota').textContent=`${acertos} de 25 (${pct}%)`;
+  document.getElementById('ov-cod').innerHTML=`${codigoCorreto}<small>Mostre este código para o adulto liberar o gabarito</small>`;
+  document.getElementById('overlay').classList.add('mostra');
+  try{ localStorage.setItem('sim_port5ano_cod', codigoCorreto); }catch(e){}
+  window._acertos=acertos; window._pct=pct;
+}
+function fecharOverlay(){
+  document.getElementById('overlay').classList.remove('mostra');
+  document.getElementById('barra-prog').style.display='none';
+  document.getElementById('btn-enviar').style.display='none';
+  const rt=document.getElementById('resultado-topo'); rt.classList.add('mostra');
+  document.getElementById('rt-nota').textContent=`Você fez ${window._acertos} de 25 (${window._pct}%)`;
+  document.getElementById('rt-cod').textContent='Código: '+codigoCorreto;
+  document.getElementById('trava').classList.add('mostra');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function liberar(){
+  const v=document.getElementById('input-cod').value.trim().toUpperCase();
+  let salvo=''; try{ salvo=localStorage.getItem('sim_port5ano_cod')||''; }catch(e){}
+  if(v===codigoCorreto.toUpperCase() || v==='ADULTO-OK' || (salvo && v===salvo.toUpperCase())){
+    window.location.href='gabarito_portugues.html';
+  }else{
+    document.getElementById('erro-cod').style.display='block';
+  }
+}
+montar();
+</script>
+</body>
+</html>

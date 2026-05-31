@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦸 Leitura Guiada - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 45%, #f59e0b 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 900px; margin: 0 auto; }
+.header { background: white; border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 20px; border: 5px solid #f59e0b; position: relative; overflow: hidden; }
+.header::before { content: '💥'; position: absolute; top: -15px; right: -10px; font-size: 6em; opacity: 0.08; transform: rotate(15deg); }
+.header h1 { color: #1e3a8a; font-size: 2em; margin-bottom: 8px; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.header .subtitulo { color: #555; font-size: 1.1em; }
+.heroi { font-size: 3em; display: inline-block; animation: voa 2.5s infinite ease-in-out; }
+@keyframes voa { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+
+/* Barra de progresso */
+.progresso-container { background: white; border-radius: 16px; padding: 15px 20px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.12); }
+.progresso-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; color: #1e3a8a; }
+.barra-fundo { background: #eee; border-radius: 12px; height: 26px; overflow: hidden; }
+.barra-cheia { background: linear-gradient(90deg, #2563eb, #f59e0b, #ef4444); height: 100%; width: 0%; transition: width 0.6s; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.9em; }
+.estrelas-placar { text-align: center; font-size: 1.25em; margin-top: 10px; color: #f59e0b; font-weight: 600; }
+
+/* Blocos */
+.bloco { background: white; border-radius: 20px; margin-bottom: 18px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); overflow: hidden; border-left: 8px solid; }
+.bloco.b1 { border-color: #ef4444; }
+.bloco.b2 { border-color: #f59e0b; }
+.bloco.b3 { border-color: #10b981; }
+.bloco.b4 { border-color: #2563eb; }
+.bloco.b5 { border-color: #8b5cf6; }
+.bloco.b6 { border-color: #ec4899; }
+.bloco.b7 { border-color: #14b8a6; }
+.bloco.revisao { border-color: #1e3a8a; background: linear-gradient(135deg, #fff 0%, #fef3c7 100%); }
+
+.bloco-header { padding: 18px 20px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; transition: background 0.3s; }
+.bloco-header:hover { background: #f8f8f8; }
+.bloco-titulo { display: flex; align-items: center; gap: 14px; }
+.bloco-emoji { font-size: 2.3em; }
+.bloco-nome { font-size: 1.25em; font-weight: 700; color: #333; font-family: 'Baloo 2', cursive; }
+.seta { font-size: 1.4em; transition: transform 0.3s; color: #2563eb; }
+.bloco.aberto .seta { transform: rotate(180deg); }
+.bloco-status { font-size: 0.82em; padding: 4px 12px; border-radius: 15px; background: #eee; color: #666; display: inline-block; margin-top: 3px; }
+.bloco-status.feito { background: #10b981; color: white; }
+
+.bloco-conteudo { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; padding: 0 20px; }
+.bloco.aberto .bloco-conteudo { max-height: 6000px; padding: 0 20px 20px; }
+
+.texto-explicacao { background: #eff6ff; padding: 18px; border-radius: 14px; margin: 15px 0; line-height: 1.7; font-size: 1.05em; color: #333; }
+.texto-explicacao p { margin-bottom: 10px; }
+.texto-explicacao strong { color: #1e3a8a; }
+.exemplo { background: #fef3c7; border-left: 5px solid #f59e0b; padding: 12px 16px; margin: 12px 0; border-radius: 10px; }
+.exemplo strong { color: #b45309; }
+.dica { background: #d1fae5; border-left: 5px solid #10b981; padding: 12px 16px; margin: 12px 0; border-radius: 10px; }
+.dica::before { content: "💡 DICA DE HERÓI: "; font-weight: 700; color: #059669; }
+
+/* Caixinha de conceitos */
+.caixinha-conceitos { background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%); border-radius: 16px; padding: 18px; margin: 15px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.caixinha-conceitos h3 { color: white; margin-bottom: 12px; font-size: 1.15em; font-family: 'Baloo 2', cursive; }
+.caixinha-conceitos h3::before { content: "🔑 "; }
+.palavras-chave { display: flex; flex-wrap: wrap; gap: 8px; }
+.palavra-chave { background: white; padding: 6px 13px; border-radius: 20px; font-size: 0.92em; color: #1e3a8a; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-weight: 600; }
+
+/* Tabela */
+.tabela-regras { width: 100%; border-collapse: collapse; margin: 15px 0; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.tabela-regras th { background: #8b5cf6; color: white; padding: 12px; text-align: left; font-family: 'Baloo 2', cursive; }
+.tabela-regras td { padding: 10px 13px; border-bottom: 1px solid #eee; }
+.tabela-regras tr:last-child td { border-bottom: none; }
+.tabela-regras tr:nth-child(even) { background: #f5f3ff; }
+
+/* Quiz */
+.quiz { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 16px; padding: 20px; margin-top: 20px; border: 3px dashed #2563eb; }
+.quiz h3 { color: #1e3a8a; margin-bottom: 15px; font-size: 1.2em; font-family: 'Baloo 2', cursive; }
+.quiz h3::before { content: "🎯 "; }
+.pergunta { background: white; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.pergunta-texto { font-weight: 600; color: #333; margin-bottom: 12px; font-size: 1.02em; line-height: 1.5; }
+.opcoes { display: flex; flex-direction: column; gap: 8px; }
+.opcao { background: #f8f8f8; border: 2px solid #ddd; padding: 11px 15px; border-radius: 10px; cursor: pointer; transition: all 0.25s; text-align: left; font-size: 1em; font-family: inherit; }
+.opcao:hover:not(:disabled) { background: #dbeafe; border-color: #2563eb; transform: translateX(5px); }
+.opcao:disabled { cursor: not-allowed; }
+.opcao.certa { background: #10b981; color: white; border-color: #10b981; animation: pulsa 0.5s; }
+.opcao.errada { background: #ef4444; color: white; border-color: #ef4444; animation: tremer 0.5s; }
+@keyframes pulsa { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes tremer { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.feedback { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-weight: 600; display: none; line-height: 1.5; }
+.feedback.mostra { display: block; animation: aparece 0.3s; }
+@keyframes aparece { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.feedback.acerto { background: #d1fae5; color: #059669; }
+.feedback.erro { background: #fee2e2; color: #dc2626; }
+
+.btn-proximo { display: block; margin: 20px auto 0; padding: 13px 30px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 25px; font-size: 1.05em; font-weight: 700; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: transform 0.3s; font-family: 'Baloo 2', cursive; }
+.btn-proximo:hover:not(:disabled) { transform: translateY(-3px); }
+.btn-proximo:disabled { background: #ccc; cursor: not-allowed; }
+
+/* Personagens */
+.balao-heroi { display: flex; align-items: flex-start; gap: 10px; background: #e0e7ff; padding: 12px; border-radius: 14px; margin: 10px 0; }
+.balao-heroi .emoji-personagem { font-size: 2.2em; flex-shrink: 0; }
+.balao-heroi .balao-texto { background: white; padding: 10px 15px; border-radius: 14px; flex: 1; line-height: 1.5; }
+.balao-heroi .balao-texto strong { color: #2563eb; }
+
+.parabens-final { background: linear-gradient(135deg, #f59e0b, #ef4444); border-radius: 22px; padding: 30px; text-align: center; margin-top: 20px; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.25); display: none; }
+.parabens-final.mostra { display: block; animation: aparece 0.5s; }
+.parabens-final h2 { font-size: 1.9em; margin-bottom: 12px; font-family: 'Baloo 2', cursive; }
+.parabens-final .estrelas-grandes { font-size: 2.8em; margin: 12px 0; }
+.parabens-final p { font-size: 1.05em; line-height: 1.5; }
+
+@media (max-width: 600px) {
+.header h1 { font-size: 1.5em; }
+.bloco-emoji { font-size: 1.9em; }
+.bloco-nome { font-size: 1.05em; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="heroi">🦸</span>
+    <h1>Leitura Guiada de Português</h1>
+    <div class="subtitulo">5º ano — Esquadrão das Palavras em Ação!</div>
+  </div>
+
+  <div class="progresso-container">
+    <div class="progresso-label">
+      <span>📊 Seu Progresso</span>
+      <span id="progresso-texto">0 / 7 blocos</span>
+    </div>
+    <div class="barra-fundo">
+      <div class="barra-cheia" id="barra-cheia">0%</div>
+    </div>
+    <div class="estrelas-placar" id="placar-estrelas">⭐ 0 estrelas conquistadas</div>
+  </div>
+
+  <div id="blocos-container"></div>
+
+  <div class="parabens-final" id="parabens-final">
+    <div style="font-size:3em;">🏆🎉🦸</div>
+    <h2>VOCÊ ENTROU PARA O ESQUADRÃO DAS PALAVRAS!</h2>
+    <div class="estrelas-grandes">⭐⭐⭐⭐⭐⭐⭐</div>
+    <p>Você completou todos os blocos da leitura guiada! Agora é só revisar com o Resumo, treinar no Jogo V ou F e detonar no Simulado. Você está pronto, super-herói! 💪</p>
+  </div>
+</div>
+
+<script>
+const blocos = [
+  {
+    classe:'b1', emoji:'💥', nome:'Bloco 1: O que é uma História em Quadrinhos?',
+    heroi:['🦸‍♀️','Capitã Vírgula','Bem-vindo ao Esquadrão! Nossa primeira missão é entender as <strong>histórias em quadrinhos</strong>, as famosas HQs. Vamos lá!'],
+    explicacao:`<p>A <strong>história em quadrinhos (HQ)</strong> conta uma história usando <strong>imagens e textos juntos</strong>, quadro a quadro. É como um filminho desenhado no papel!</p>
+      <p>👉 As falas dos personagens ficam dentro de <strong>balões</strong>.</p>
+      <p>👉 Pode ter um <strong>narrador</strong>, mas não é obrigatório — muitas vezes são só os personagens conversando.</p>
+      <p>👉 Aparecem <strong>onomatopeias</strong>: palavras que imitam sons, como POW!, BOOM! e GRRRR!</p>
+      <p>👉 As imagens e o texto trabalham <strong>juntos</strong> para construir o sentido da história.</p>`,
+    exemplo:`🎈 <strong>Pense assim:</strong> quando você lê a Turma da Mônica ou o Snoopy, vê os desenhos E lê os balões ao mesmo tempo. Os dois contam a história juntos!`,
+    dica:`O <strong>cartum</strong> é diferente da HQ! O cartum mostra só UMA cena com uma mensagem que critica algo, usando humor. A HQ conta uma história inteira em vários quadros.`,
+    chaves:['HQ = imagem + texto','Balão de fala','Onomatopeia (POW!)','Narrador (opcional)','Cartum = 1 cena só'],
+    quiz:[
+      {q:'1) Numa história em quadrinhos, onde aparecem as falas dos personagens?',
+       o:[['Dentro de balões',true],['No rodapé da página',false],['Numa tabela',false]],
+       fb:['✅ Isso mesmo! As falas vêm dentro dos balões de fala.','❌ Não é no rodapé. As falas vêm nos balões.','❌ Tabela é de Matemática! As falas vêm nos balões.']},
+      {q:'2) A palavra "GRRRR" em letras grandes e fora do balão é um exemplo de quê?',
+       o:[['Narrador',false],['Onomatopeia',true],['Título',false]],
+       fb:['❌ Narrador é quem conta a história. GRRRR imita um som.','✅ Perfeito! Onomatopeia é a palavra que imita um som.','❌ Não é o título. É uma onomatopeia (imita som).']},
+      {q:'3) Qual a diferença entre HQ e cartum?',
+       o:[['Não há diferença',false],['O cartum mostra só uma cena com uma crítica; a HQ conta uma história inteira',true],['A HQ não tem desenhos',false]],
+       fb:['❌ Existe diferença, sim!','✅ Exato! O cartum é uma cena só; a HQ conta uma história completa.','❌ A HQ tem desenhos, sim! Ela usa imagem e texto.']}
+    ]
+  },
+  {
+    classe:'b2', emoji:'👉', nome:'Bloco 2: Pronomes Demonstrativos',
+    heroi:['🦸‍♂️','Super Pronome','Agora chegou a MINHA especialidade: os pronomes! O primeiro tipo são os <strong>demonstrativos</strong>. Eles mostram ONDE as coisas estão!'],
+    explicacao:`<p>Os <strong>pronomes demonstrativos</strong> mostram a <strong>posição</strong> de algo em relação a quem fala. Pense num controle de distância:</p>
+      <p>👉 <strong>este, esta, isto</strong> → coisa PERTO de quem FALA. 🙋</p>
+      <p>👉 <strong>esse, essa, isso</strong> → coisa perto de quem OUVE. 👂</p>
+      <p>👉 <strong>aquele, aquela, aquilo</strong> → coisa LONGE dos dois. 🔭</p>`,
+    exemplo:`🎈 <strong>Imagine na sala:</strong> "<strong>Este</strong> lápis na minha mão é meu" (perto de mim). "<strong>Esse</strong> caderno aí com você é novo?" (perto de você). "<strong>Aquela</strong> mochila lá no fundo é da Ana" (longe dos dois).`,
+    dica:`Macete da letra <strong>T</strong>! "Es<strong>t</strong>e" tem T de "<strong>T</strong>ô aqui pertinho de mim". Já "esse" (com SS) é mais longe, perto de quem ouve.`,
+    chaves:['este/esta/isto = perto de quem fala','esse/essa/isso = perto de quem ouve','aquele/aquela/aquilo = longe dos dois','Mostram posição'],
+    quiz:[
+      {q:'1) O livro está PERTINHO de quem está falando. Qual pronome usar?',
+       o:[['Este',true],['Aquele',false],['Aquilo',false]],
+       fb:['✅ Boa! "Este" = perto de quem fala.','❌ "Aquele" é para coisa longe. Perto de quem fala é "este".','❌ "Aquilo" é para algo longe. Perto de quem fala é "este".']},
+      {q:'2) "____ caderno que está aí com você é novo?" O caderno está com quem OUVE. Complete:',
+       o:[['Este',false],['Esse',true],['Aquele',false]],
+       fb:['❌ "Este" é perto de quem fala. Com quem ouve é "esse".','✅ Perfeito! Perto de quem ouve = "esse".','❌ "Aquele" é longe. Com quem ouve é "esse".']},
+      {q:'3) A pipa está LÁ no alto, longe dos dois amigos. Use:',
+       o:[['Esta',false],['Essa',false],['Aquela',true]],
+       fb:['❌ "Esta" é perto de quem fala.','❌ "Essa" é perto de quem ouve.','✅ Isso! Longe dos dois = "aquela".']}
+    ]
+  },
+  {
+    classe:'b3', emoji:'🤷', nome:'Bloco 3: Pronomes Indefinidos',
+    heroi:['🦸‍♂️','Super Pronome','Continuando a missão dos pronomes! Os <strong>indefinidos</strong> são os "sem certeza" — eles falam de coisas de um jeito vago, sem dizer exatamente quem ou quanto.'],
+    explicacao:`<p>Os <strong>pronomes indefinidos</strong> se referem a pessoas ou coisas de forma <strong>vaga e imprecisa</strong>, ou indicam <strong>quantidade indeterminada</strong>. Eles falam da 3ª pessoa.</p>
+      <p>👉 Exemplos: <strong>alguém, ninguém, algo, tudo, nada, todos, alguns, poucos, muitos, certo, qualquer, vários, outro, cada</strong>.</p>
+      <p>Eles NÃO dizem o nome exato. Em vez de "O João chegou", você diz "<strong>Alguém</strong> chegou" — não sabemos quem.</p>`,
+    exemplo:`🎈 <strong>Veja a diferença:</strong> "<strong>Alguém</strong> esqueceu o estojo" (não sei quem). "<strong>Todos</strong> participaram" (todo mundo). "<strong>Nenhuma</strong> aluna faltou" (zero faltas). São quantidades imprecisas!`,
+    dica:`Para reconhecer: o indefinido dá uma ideia de quantidade <strong>"mais ou menos"</strong> ou de pessoa/coisa <strong>desconhecida</strong>. Se a palavra não diz exatamente quem ou quanto, provavelmente é indefinido!`,
+    chaves:['alguém / ninguém','algo / tudo / nada','alguns / muitos / poucos','todos / vários / cada','quantidade imprecisa'],
+    quiz:[
+      {q:'1) Qual frase usa um pronome indefinido?',
+       o:[['Quem chegou?',false],['Alguém esqueceu o livro.',true],['Este livro é novo.',false]],
+       fb:['❌ "Quem" é interrogativo (faz pergunta).','✅ Isso! "Alguém" é indefinido — não sabemos quem.','❌ "Este" é demonstrativo (mostra posição).']},
+      {q:'2) Para que servem os pronomes indefinidos?',
+       o:[['Para fazer perguntas',false],['Para indicar quantidade ou identidade de forma vaga',true],['Para mostrar a posição de algo',false]],
+       fb:['❌ Quem faz pergunta é o interrogativo.','✅ Exato! Eles indicam de forma imprecisa.','❌ Quem mostra posição é o demonstrativo.']},
+      {q:'3) Em "Nenhuma aluna esqueceu o livro", a palavra "nenhuma" pode ser trocada por:',
+       o:[['Ninguém',true],['Quem',false],['Aquela',false]],
+       fb:['✅ Boa! "Nenhuma/ninguém" indicam algo de forma vaga.','❌ "Quem" é de pergunta.','❌ "Aquela" mostra posição (demonstrativo).']}
+    ]
+  },
+  {
+    classe:'b4', emoji:'❓', nome:'Bloco 4: Pronomes Interrogativos',
+    heroi:['🦸‍♂️','Super Pronome','Última missão dos pronomes! Os <strong>interrogativos</strong> são fáceis de pegar: eles servem para FAZER PERGUNTAS. Ficam lá no começo da frase!'],
+    explicacao:`<p>Os <strong>pronomes interrogativos</strong> são usados para <strong>fazer perguntas</strong>. Eles aparecem no <strong>início</strong> da pergunta.</p>
+      <p>👉 São eles: <strong>quem, que, qual, quais, quanto, quanta, quantos, quantas</strong>.</p>
+      <p>Eles acompanham ou substituem um nome dentro da pergunta. Ex: "<strong>Qual</strong> livro você leu?" (acompanha o nome "livro").</p>`,
+    exemplo:`🎈 <strong>Olha só:</strong> "<strong>Quem</strong> trouxe esse livro?" (pergunta sobre a pessoa). "<strong>Quantos</strong> anos você tem?" (pergunta sobre quantidade). "<strong>Qual</strong> é o seu nome?" (pergunta para escolher).`,
+    dica:`Tem ponto de interrogação na frase (<strong>?</strong>) e a palavra está no começo? Então é bem provável que seja um pronome interrogativo! Eles sempre aparecem no início da pergunta.`,
+    chaves:['quem','que','qual / quais','quanto(s) / quanta(s)','sempre em perguntas'],
+    quiz:[
+      {q:'1) "____ trouxe esse livro para a escola?" Qual pronome interrogativo completa?',
+       o:[['Quem',true],['Este',false],['Algo',false]],
+       fb:['✅ Isso! "Quem" pergunta sobre a pessoa.','❌ "Este" é demonstrativo, não pergunta.','❌ "Algo" é indefinido, não pergunta.']},
+      {q:'2) Onde os pronomes interrogativos costumam aparecer na frase?',
+       o:[['No fim',false],['No início da pergunta',true],['Sempre no meio',false]],
+       fb:['❌ Geralmente não é no fim.','✅ Certinho! Eles iniciam a pergunta.','❌ Eles aparecem no início da pergunta.']},
+      {q:'3) Qual destas palavras é um pronome interrogativo?',
+       o:[['Ninguém',false],['Aquela',false],['Quantos',true]],
+       fb:['❌ "Ninguém" é indefinido.','❌ "Aquela" é demonstrativo.','✅ Boa! "Quantos" pergunta sobre quantidade.']}
+    ]
+  },
+  {
+    classe:'b5', emoji:'⏳', nome:'Bloco 5: O uso de "HÁ"',
+    heroi:['🤖','Robô HÁ-A','BIP BOP! Eu sou o Robô HÁ-A e decido quando usar "há" ou "a". Vamos começar pelo <strong>HÁ</strong> (com H), que vem do verbo HAVER!'],
+    explicacao:`<p>A palavra <strong>há</strong> (com H) vem do verbo <strong>haver</strong>. Ela é usada em dois casos principais:</p>
+      <p>👉 <strong>HÁ = tempo que já passou</strong>: "<strong>Há</strong> três dias choveu." (faz três dias)</p>
+      <p>👉 <strong>HÁ = existir</strong>: "<strong>Há</strong> um peixe no aquário." (existe um peixe)</p>
+      <p>O macete do robô: se você pode trocar a palavra por <strong>FAZ</strong> ou por <strong>TEM</strong>, então é <strong>HÁ</strong> com H!</p>`,
+    exemplo:`🎈 <strong>Teste do robô:</strong> "Há três dias choveu" → "<strong>Faz</strong> três dias choveu" ✅ (deu certo, é HÁ). "Há um peixe" → "<strong>Tem</strong> um peixe" ✅ (deu certo, é HÁ).`,
+    dica:`CUIDADO com a pegadinha! "Há" já significa passado. Então é ERRADO escrever "há muitos anos <strong>atrás</strong>". O certo é só "<strong>há muitos anos</strong>". Não precisa do "atrás"!`,
+    chaves:['há = tempo passado (= faz)','há = existir (= tem)','vem do verbo haver','não diga "há ... atrás"'],
+    quiz:[
+      {q:'1) "____ dois anos não viajo para a praia." A palavra certa é:',
+       o:[['A',false],['Há',true]],
+       fb:['❌ Como dá para trocar por "Faz dois anos", o certo é "Há".','✅ Isso! Tempo passado = "Há" (pode trocar por "Faz").']},
+      {q:'2) Em "Há um peixe no aquário", a palavra "há" significa:',
+       o:[['Existir',true],['Direção',false]],
+       fb:['✅ Perfeito! Aqui "há" = existe (dá para trocar por "Tem").','❌ Direção é com "a". Aqui é existir.']},
+      {q:'3) Qual frase está escrita do jeito CERTO?',
+       o:[['Há muitos anos atrás...',false],['Há muitos anos...',true]],
+       fb:['❌ Está repetido! "Há" já é passado, não precisa de "atrás".','✅ Boa! "Há" já significa passado, então não precisa de "atrás".']}
+    ]
+  },
+  {
+    classe:'b6', emoji:'➡️', nome:'Bloco 6: O uso de "A"',
+    heroi:['🤖','Robô HÁ-A','BIP BOP! Agora o outro lado: o <strong>A</strong> sem H. Ele é totalmente diferente do "há". Vou te ensinar a não confundir!'],
+    explicacao:`<p>A palavra <strong>a</strong> (sem H) é usada para indicar <strong>direção, lugar ou algo que vai acontecer (futuro)</strong>.</p>
+      <p>👉 <strong>Direção/lugar</strong>: "Vou <strong>a</strong> escola." / "Cheguei <strong>a</strong> casa da avó."</p>
+      <p>👉 <strong>Futuro</strong>: "Daqui <strong>a</strong> dois dias eu chego." / "O almoço fica pronto daqui <strong>a</strong> trinta minutos."</p>
+      <p>O teste do robô: o "a" sem H <strong>NÃO</strong> pode ser trocado por "faz" nem por "tem".</p>`,
+    exemplo:`🎈 <strong>Compare:</strong> "Daqui <strong>a</strong> dois dias" (vai acontecer = futuro, usa A). Já "Há dois dias" (já passou = passado, usa HÁ). Um olha pra frente, o outro pra trás!`,
+    dica:`Pense numa setinha! O <strong>"a"</strong> aponta para <strong>frente</strong> ➡️ (direção, lugar, futuro). O <strong>"há"</strong> aponta para <strong>trás</strong> ⬅️ (tempo que já passou).`,
+    chaves:['a = direção / lugar','a = futuro (daqui a...)','NÃO troca por faz/tem','aponta pra frente ➡️'],
+    quiz:[
+      {q:'1) "O almoço fica pronto daqui ____ trinta minutos." (vai acontecer). Complete:',
+       o:[['a',true],['há',false]],
+       fb:['✅ Isso! Futuro = "a" (daqui a trinta minutos).','❌ "Há" é passado. Aqui é futuro, então "a".']},
+      {q:'2) "A cachoeira fica ____ dois quilômetros daqui." (distância/lugar). Use:',
+       o:[['a',true],['há',false]],
+       fb:['✅ Boa! Distância/direção = "a".','❌ "Há" é tempo passado. Distância usa "a".']},
+      {q:'3) A palavra "a" (sem H) indica:',
+       o:[['Tempo passado',false],['Direção, lugar ou futuro',true]],
+       fb:['❌ Tempo passado é "há" (com H).','✅ Certinho! "a" = direção, lugar ou futuro.']}
+    ]
+  },
+  {
+    classe:'revisao', emoji:'🏅', nome:'Bloco 7: Revisão Geral do Esquadrão',
+    heroi:['🦸‍♀️','Capitã Vírgula','Missão final! Aqui o Esquadrão inteiro se junta. Vamos misturar TUDO que você aprendeu para ver se está pronto para a prova!'],
+    explicacao:`<p>🦸 <strong>Hora de revisar tudo!</strong> Lembre-se dos pontos principais:</p>
+      <p>👉 <strong>HQ</strong>: conta história com imagem + texto, falas em balões, pode ter onomatopeia (POW!).</p>
+      <p>👉 <strong>Demonstrativos</strong> (este/esse/aquele): mostram a posição.</p>
+      <p>👉 <strong>Indefinidos</strong> (alguém, todos, nada): quantidade ou pessoa de forma vaga.</p>
+      <p>👉 <strong>Interrogativos</strong> (quem, qual, quanto): fazem perguntas.</p>
+      <p>👉 <strong>Há</strong> (com H) = passado ou existir (faz/tem). <strong>A</strong> (sem H) = direção ou futuro.</p>`,
+    exemplo:`🎈 <strong>Tabela rápida dos pronomes:</strong> Demonstrativo = ONDE está. Indefinido = QUANTO/QUEM (mais ou menos). Interrogativo = PERGUNTA.`,
+    dica:`Na prova, leia a frase com calma e pergunte: essa palavra mostra posição? faz pergunta? fala de quantidade vaga? Isso te ajuda a descobrir o tipo de pronome!`,
+    chaves:['HQ + onomatopeia','este/esse/aquele = posição','alguém/todos = indefinido','quem/qual = pergunta','há = passado · a = futuro'],
+    quiz:[
+      {q:'1) "____ alunos faltaram hoje." Qual pronome INDEFINIDO completa bem?',
+       o:[['Quem',false],['Alguns',true],['Este',false]],
+       fb:['❌ "Quem" é interrogativo.','✅ Isso! "Alguns" indica quantidade vaga (indefinido).','❌ "Este" é demonstrativo.']},
+      {q:'2) "____ você gosta tanto deste livro?" Que pronome interrogativo cabe aqui?',
+       o:[['Por que',true],['Aquele',false],['Nada',false]],
+       fb:['✅ Boa! "Por que" inicia a pergunta (interrogativo).','❌ "Aquele" é demonstrativo.','❌ "Nada" é indefinido.']},
+      {q:'3) "Cheguei ____ escola e, ____ dois dias, não saio de casa." Complete na ordem certa:',
+       o:[['a / há',true],['há / a',false],['a / a',false]],
+       fb:['✅ Perfeito! "a escola" (lugar) e "há dois dias" (passado).','❌ Quase! É "a escola" (lugar) e "há dois dias" (passado).','❌ O segundo é passado, então "há dois dias".']}
+    ]
+  }
+];
+
+let blocosFeitos = 0;
+const totalBlocos = blocos.length;
+const respondidasBloco = {};
+
+function montar(){
+  const cont = document.getElementById('blocos-container');
+  blocos.forEach((b, idx)=>{
+    const n = idx+1;
+    respondidasBloco[n] = 0;
+    let quizHtml = '';
+    b.quiz.forEach((q, qi)=>{
+      let ops = '';
+      q.o.forEach((op, oi)=>{
+        ops += `<button class="opcao" onclick="responder(this, ${op[1]}, ${n}, ${qi}, '${b.quiz[qi].fb[oi].replace(/'/g,"\\'")}')">${op[0]}</button>`;
+      });
+      quizHtml += `<div class="pergunta"><div class="pergunta-texto">${q.q}</div><div class="opcoes">${ops}</div><div class="feedback"></div></div>`;
+    });
+    let chavesHtml = b.chaves.map(c=>`<span class="palavra-chave">${c}</span>`).join('');
+    const div = document.createElement('div');
+    div.className = `bloco ${b.classe}`;
+    div.dataset.bloco = n;
+    div.innerHTML = `
+      <div class="bloco-header" onclick="toggleBloco(${n})">
+        <div class="bloco-titulo">
+          <span class="bloco-emoji">${b.emoji}</span>
+          <div>
+            <div class="bloco-nome">${b.nome}</div>
+            <div class="bloco-status" id="status-${n}">Não começou</div>
+          </div>
+        </div>
+        <span class="seta">▼</span>
+      </div>
+      <div class="bloco-conteudo">
+        <div class="balao-heroi">
+          <span class="emoji-personagem">${b.heroi[0]}</span>
+          <div class="balao-texto"><strong>${b.heroi[1]}:</strong> ${b.heroi[2]}</div>
+        </div>
+        <div class="texto-explicacao">${b.explicacao}</div>
+        <div class="exemplo">${b.exemplo}</div>
+        <div class="dica">${b.dica}</div>
+        <div class="caixinha-conceitos"><h3>Palavras Importantes</h3><div class="palavras-chave">${chavesHtml}</div></div>
+        <div class="quiz">
+          <h3>Hora de Treinar! (${b.quiz.length} perguntas)</h3>
+          ${quizHtml}
+          <button class="btn-proximo" id="btn-${n}" onclick="proximoBloco(${n})" disabled>Responda as ${b.quiz.length} perguntas para avançar</button>
+        </div>
+      </div>`;
+    cont.appendChild(div);
+  });
+  // abre o primeiro
+  document.querySelector('.bloco[data-bloco="1"]').classList.add('aberto');
+}
+
+function toggleBloco(n){
+  document.querySelector(`.bloco[data-bloco="${n}"]`).classList.toggle('aberto');
+}
+
+function responder(btn, certo, n, qi, fbTexto){
+  const pergunta = btn.closest('.pergunta');
+  if(pergunta.querySelector('.opcao:disabled')) return;
+  const opcoes = pergunta.querySelectorAll('.opcao');
+  opcoes.forEach(o=>o.disabled=true);
+  const fb = pergunta.querySelector('.feedback');
+  if(certo){
+    btn.classList.add('certa');
+    fb.className = 'feedback acerto mostra';
+  }else{
+    btn.classList.add('errada');
+    opcoes.forEach(o=>{ if(o.getAttribute('onclick').includes('true')) o.classList.add('certa'); });
+    fb.className = 'feedback erro mostra';
+  }
+  fb.textContent = fbTexto;
+  respondidasBloco[n]++;
+  if(respondidasBloco[n] === blocos[n-1].quiz.length){
+    const btnProx = document.getElementById(`btn-${n}`);
+    btnProx.disabled = false;
+    btnProx.textContent = n < totalBlocos ? 'Próximo Bloco ➡️' : 'Concluir Missão 🏆';
+    marcarFeito(n);
+  }
+}
+
+function marcarFeito(n){
+  const status = document.getElementById(`status-${n}`);
+  if(status.classList.contains('feito')) return;
+  status.classList.add('feito');
+  status.textContent = '✓ Concluído';
+  blocosFeitos++;
+  const pct = Math.round(blocosFeitos/totalBlocos*100);
+  document.getElementById('barra-cheia').style.width = pct+'%';
+  document.getElementById('barra-cheia').textContent = pct+'%';
+  document.getElementById('progresso-texto').textContent = `${blocosFeitos} / ${totalBlocos} blocos`;
+  document.getElementById('placar-estrelas').textContent = `⭐ ${blocosFeitos} estrela${blocosFeitos>1?'s':''} conquistada${blocosFeitos>1?'s':''}`;
+}
+
+function proximoBloco(n){
+  document.querySelector(`.bloco[data-bloco="${n}"]`).classList.remove('aberto');
+  if(n < totalBlocos){
+    const prox = document.querySelector(`.bloco[data-bloco="${n+1}"]`);
+    prox.classList.add('aberto');
+    prox.scrollIntoView({behavior:'smooth', block:'start'});
+  }else{
+    const pf = document.getElementById('parabens-final');
+    pf.classList.add('mostra');
+    pf.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+montar();
+</script>
+</body>
+</html>

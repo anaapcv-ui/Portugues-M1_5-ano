@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Resumo Final - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #7c3aed 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 1000px; margin: 0 auto; }
+.header { background: white; border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 24px; border: 5px solid #f59e0b; }
+.header h1 { color: #ef4444; font-size: 2em; margin-bottom: 8px; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.header .subtitulo { color: #555; font-size: 1.1em; }
+.trofeu { font-size: 3em; display: inline-block; animation: gira 3s infinite; }
+@keyframes gira { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+.secao { background: white; border-radius: 20px; padding: 24px; margin-bottom: 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.secao-titulo { font-size: 1.5em; color: #7c3aed; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 3px dashed #f59e0b; display: flex; align-items: center; gap: 10px; font-family: 'Baloo 2', cursive; }
+
+/* Linha do tempo */
+.linha-tempo { position: relative; padding: 10px 0; }
+.linha-tempo::before { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #ef4444, #f59e0b, #10b981, #2563eb, #8b5cf6, #ec4899); border-radius: 2px; }
+.evento { position: relative; padding-left: 70px; margin-bottom: 22px; }
+.evento::before { content: ''; position: absolute; left: 20px; top: 4px; width: 20px; height: 20px; background: white; border: 4px solid; border-radius: 50%; }
+.evento.e1::before { border-color: #ef4444; }
+.evento.e2::before { border-color: #f59e0b; }
+.evento.e3::before { border-color: #10b981; }
+.evento.e4::before { border-color: #2563eb; }
+.evento.e5::before { border-color: #8b5cf6; }
+.evento.e6::before { border-color: #ec4899; }
+.evento-titulo { font-weight: 700; font-size: 1.1em; color: #333; margin-bottom: 4px; font-family: 'Baloo 2', cursive; }
+.evento-descricao { color: #555; line-height: 1.55; font-size: 0.98em; }
+
+/* Grade de palavras */
+.grade-palavras { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.palavra-card { background: linear-gradient(135deg, #fff, #f5f3ff); border-radius: 12px; padding: 14px; border-left: 5px solid; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+.palavra-card.cor1 { border-color: #ef4444; }
+.palavra-card.cor2 { border-color: #f59e0b; }
+.palavra-card.cor3 { border-color: #10b981; }
+.palavra-card.cor4 { border-color: #2563eb; }
+.palavra-card.cor5 { border-color: #8b5cf6; }
+.palavra-card.cor6 { border-color: #ec4899; }
+.palavra-titulo { font-weight: 700; color: #333; font-size: 1.05em; margin-bottom: 4px; font-family: 'Baloo 2', cursive; }
+.palavra-def { color: #666; font-size: 0.92em; line-height: 1.45; }
+
+/* Dicas */
+.dicas-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.dica-prova { color: white; border-radius: 15px; padding: 18px; box-shadow: 0 6px 15px rgba(0,0,0,0.15); background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.dica-prova .dica-icon { font-size: 1.8em; margin-bottom: 6px; }
+.dica-prova .dica-titulo { font-weight: 700; font-size: 1.05em; margin-bottom: 6px; font-family: 'Baloo 2', cursive; }
+.dica-prova .dica-texto { font-size: 0.93em; line-height: 1.5; }
+.dica-prova.azul { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.dica-prova.verde { background: linear-gradient(135deg, #10b981, #059669); }
+.dica-prova.roxo { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+/* Flashcards relâmpago */
+.relampago { background: linear-gradient(135deg, #fef3c7, #fde68a); border-radius: 20px; padding: 24px; margin-bottom: 24px; }
+.relampago h2 { color: #b45309; margin-bottom: 8px; font-family: 'Baloo 2', cursive; }
+.relampago h2::before { content: "⚡ "; }
+.legenda-clique { color: #92400e; margin-bottom: 14px; font-weight: 600; }
+.legenda-clique::before { content: "👆 "; }
+.flashcard { background: white; border-radius: 12px; padding: 15px; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); cursor: pointer; }
+.flash-pergunta { font-weight: 700; color: #7c3aed; font-size: 1.02em; display: flex; align-items: center; gap: 8px; }
+.flash-pergunta::before { content: "❓"; }
+.flash-resposta { display: none; margin-top: 12px; padding: 12px; background: #d1fae5; color: #059669; border-radius: 10px; font-weight: 600; line-height: 1.5; animation: aparece 0.3s; }
+@keyframes aparece { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.flashcard.mostrando .flash-resposta { display: block; }
+.flash-resposta::before { content: "✅ "; }
+.flashcard.mostrando .flash-pergunta::before { content: "💡"; }
+
+/* Botão jogar */
+.btn-jogar { display: block; margin: 26px auto 10px; padding: 18px 36px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 30px; font-size: 1.2em; font-weight: 700; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.25); transition: transform 0.3s; font-family: 'Baloo 2', cursive; animation: chamativo 2s infinite; text-decoration: none; text-align: center; }
+@keyframes chamativo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.btn-jogar:hover { transform: scale(1.1); }
+.rodape-nav { text-align: center; }
+.btn-voltar { display: inline-block; margin: 8px; padding: 12px 26px; background: white; color: #7c3aed; border: none; border-radius: 22px; font-weight: 700; font-size: 1em; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-family: 'Baloo 2', cursive; }
+
+@media (max-width: 600px) {
+.header h1 { font-size: 1.5em; }
+.linha-tempo::before { left: 13px; }
+.evento { padding-left: 45px; }
+.evento::before { left: 5px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <span class="trofeu">🏆</span>
+    <h1>Resumo Final da Prova</h1>
+    <div class="subtitulo">Tudo o que o Esquadrão das Palavras aprendeu, em UM lugar!</div>
+  </div>
+
+  <div class="secao">
+    <h2 class="secao-titulo">📜 Linha do Tempo dos Conteúdos</h2>
+    <p style="margin-bottom: 16px; color: #666;">Esta é a ordem dos temas da Unidade 4:</p>
+    <div class="linha-tempo">
+      <div class="evento e1">
+        <div class="evento-titulo">💥 1. Histórias em Quadrinhos</div>
+        <div class="evento-descricao">Contam história com imagem + texto, quadro a quadro. Falas em balões, onomatopeias (POW!) e narrador opcional.</div>
+      </div>
+      <div class="evento e2">
+        <div class="evento-titulo">👉 2. Pronomes Demonstrativos</div>
+        <div class="evento-descricao">este/esse/aquele — mostram a posição: perto de quem fala, perto de quem ouve ou longe dos dois.</div>
+      </div>
+      <div class="evento e3">
+        <div class="evento-titulo">🤷 3. Pronomes Indefinidos</div>
+        <div class="evento-descricao">alguém, ninguém, todos, alguns, nada... falam de quantidade ou pessoa de forma vaga.</div>
+      </div>
+      <div class="evento e4">
+        <div class="evento-titulo">❓ 4. Pronomes Interrogativos</div>
+        <div class="evento-descricao">quem, qual, quanto, que... servem para fazer perguntas, no início da frase.</div>
+      </div>
+      <div class="evento e5">
+        <div class="evento-titulo">⏳ 5. Uso de "Há"</div>
+        <div class="evento-descricao">Com H = tempo passado ("Há três dias") ou existir ("Há um peixe"). Troca por faz/tem.</div>
+      </div>
+      <div class="evento e6">
+        <div class="evento-titulo">➡️ 6. Uso de "A"</div>
+        <div class="evento-descricao">Sem H = direção, lugar ou futuro ("Vou a escola", "Daqui a dois dias").</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h2 class="secao-titulo">🔑 Palavras Importantes</h2>
+    <div class="grade-palavras">
+      <div class="palavra-card cor1"><div class="palavra-titulo">HQ</div><div class="palavra-def">História em quadrinhos: imagem + texto contando uma história.</div></div>
+      <div class="palavra-card cor1"><div class="palavra-titulo">Balão de fala</div><div class="palavra-def">Mostra o que o personagem está falando.</div></div>
+      <div class="palavra-card cor2"><div class="palavra-titulo">Onomatopeia</div><div class="palavra-def">Palavra que imita um som: POW!, BOOM!, GRRRR!</div></div>
+      <div class="palavra-card cor2"><div class="palavra-titulo">Cartum</div><div class="palavra-def">Só uma cena, com uma crítica e humor (diferente da HQ).</div></div>
+      <div class="palavra-card cor3"><div class="palavra-titulo">Demonstrativo</div><div class="palavra-def">este, esse, aquele — mostra a posição das coisas.</div></div>
+      <div class="palavra-card cor4"><div class="palavra-titulo">Indefinido</div><div class="palavra-def">alguém, todos, nada — quantidade/pessoa de forma vaga.</div></div>
+      <div class="palavra-card cor5"><div class="palavra-titulo">Interrogativo</div><div class="palavra-def">quem, qual, quanto — usado para fazer perguntas.</div></div>
+      <div class="palavra-card cor6"><div class="palavra-titulo">Há (com H)</div><div class="palavra-def">Tempo passado ou existir. Troca por "faz" ou "tem".</div></div>
+      <div class="palavra-card cor6"><div class="palavra-titulo">A (sem H)</div><div class="palavra-def">Direção, lugar ou futuro. Não troca por faz/tem.</div></div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h2 class="secao-titulo">🎯 Dicas de Prova para Decorar</h2>
+    <div class="dicas-grade">
+      <div class="dica-prova">
+        <div class="dica-icon">🔤</div>
+        <div class="dica-titulo">Este x Esse</div>
+        <div class="dica-texto">"Es<strong>T</strong>e" tem T de "<strong>T</strong>ô aqui!" = perto de quem fala. "Esse" = perto de quem ouve.</div>
+      </div>
+      <div class="dica-prova azul">
+        <div class="dica-icon">⏳</div>
+        <div class="dica-titulo">Truque do Há</div>
+        <div class="dica-texto">Se troca por <strong>FAZ</strong> ou <strong>TEM</strong>, é "<strong>há</strong>" com H. Ex: faz três dias / tem um peixe.</div>
+      </div>
+      <div class="dica-prova verde">
+        <div class="dica-icon">➡️</div>
+        <div class="dica-titulo">Setinha do A</div>
+        <div class="dica-texto">"a" aponta pra <strong>frente</strong> (futuro, lugar). "há" aponta pra <strong>trás</strong> (passado).</div>
+      </div>
+      <div class="dica-prova roxo">
+        <div class="dica-icon">🦸</div>
+        <div class="dica-titulo">Os 3 pronomes</div>
+        <div class="dica-texto"><strong>Demonstra</strong> posição · <strong>Indefinido</strong> é vago · <strong>Interroga</strong>tivo pergunta.</div>
+      </div>
+      <div class="dica-prova">
+        <div class="dica-icon">⚠️</div>
+        <div class="dica-titulo">Pegadinha do "atrás"</div>
+        <div class="dica-texto">NUNCA "há muitos anos atrás". O certo é só "<strong>há muitos anos</strong>".</div>
+      </div>
+      <div class="dica-prova azul">
+        <div class="dica-icon">💥</div>
+        <div class="dica-titulo">HQ x Cartum</div>
+        <div class="dica-texto">HQ = história em vários quadros. Cartum = <strong>uma cena</strong> só, com crítica e humor.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relampago">
+    <h2>Mini-Quiz Relâmpago</h2>
+    <div class="legenda-clique">Toque na pergunta para revelar a resposta!</div>
+    <div class="flashcard" onclick="this.classList.toggle('mostrando')">
+      <div class="flash-pergunta">Qual pronome uso para algo LONGE dos dois?</div>
+      <div class="flash-resposta">Aquele, aquela, aquilo.</div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('mostrando')">
+      <div class="flash-pergunta">"Quantos" e "quem" são que tipo de pronome?</div>
+      <div class="flash-resposta">Interrogativos (servem para perguntar).</div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('mostrando')">
+      <div class="flash-pergunta">Em "Há um gato no telhado", o "há" significa o quê?</div>
+      <div class="flash-resposta">Existir (dá para trocar por "Tem um gato").</div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('mostrando')">
+      <div class="flash-pergunta">"Daqui ___ cinco minutos": com H ou sem H?</div>
+      <div class="flash-resposta">Sem H: "a" (é futuro, algo que vai acontecer).</div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('mostrando')">
+      <div class="flash-pergunta">Como se chama a palavra que imita som, como BOOM?</div>
+      <div class="flash-resposta">Onomatopeia.</div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('mostrando')">
+      <div class="flash-pergunta">"Alguém", "todos" e "nada" são que tipo de pronome?</div>
+      <div class="flash-resposta">Indefinidos (falam de forma vaga).</div>
+    </div>
+  </div>
+
+  <a href="jogo_vf_portugues.html" class="btn-jogar">🎮 Quero jogar Verdadeiro ou Falso!</a>
+
+  <div class="rodape-nav">
+    <a href="index.html" class="btn-voltar">🏠 Início</a>
+    <a href="simulado_portugues.html" class="btn-voltar">📝 Ir para o Simulado</a>
+  </div>
+</div>
+</body>
+</html>

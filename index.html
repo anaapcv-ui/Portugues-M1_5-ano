@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦸 Esquadrão das Palavras - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 45%, #f59e0b 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.hero { background: white; border-radius: 25px; padding: 38px 28px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.2); margin-bottom: 26px; border: 6px solid #f59e0b; position: relative; overflow: hidden; }
+.hero::before { content: '💥'; position: absolute; top: -20px; left: -15px; font-size: 7em; opacity: 0.07; transform: rotate(-15deg); }
+.hero::after { content: '🦸'; position: absolute; bottom: -25px; right: -15px; font-size: 7em; opacity: 0.07; transform: rotate(15deg); }
+.heroi-grande { font-size: 4.5em; display: inline-block; animation: voa 2.5s infinite ease-in-out; position: relative; z-index: 1; }
+@keyframes voa { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+.hero h1 { color: #1e3a8a; font-size: 2.4em; margin-bottom: 12px; position: relative; z-index: 1; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.hero .subtitulo { color: #555; font-size: 1.15em; line-height: 1.5; position: relative; z-index: 1; }
+.data-prova { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; padding: 12px 22px; border-radius: 25px; display: inline-block; margin-top: 16px; font-weight: 700; font-size: 1.05em; box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: relative; z-index: 1; }
+.data-prova::before { content: "📅 "; }
+
+.bloco-branco { background: white; border-radius: 20px; padding: 24px; margin-bottom: 26px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+.bloco-branco h2 { color: #7c3aed; margin-bottom: 14px; font-size: 1.4em; font-family: 'Baloo 2', cursive; }
+.alerta-prova { border-left: 8px solid #ef4444; }
+.alerta-prova h2::before { content: "🎯 "; }
+.lista-conteudos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+.item-conteudo { background: linear-gradient(135deg, #f5f3ff, #ede9fe); padding: 12px 15px; border-radius: 12px; border-left: 4px solid #7c3aed; color: #333; font-size: 0.96em; line-height: 1.4; }
+.item-conteudo strong { color: #7c3aed; }
+
+.trilha h2::before { content: "🗺️ "; }
+.passos-trilha { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
+.passo { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; padding: 16px; border-radius: 15px; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,0.15); }
+.passo .numero-passo { background: white; color: #ef4444; width: 34px; height: 34px; border-radius: 50%; line-height: 34px; margin: 0 auto 8px; font-weight: 700; font-size: 1.1em; font-family: 'Baloo 2', cursive; }
+.passo .nome-passo { font-weight: 600; font-size: 0.92em; line-height: 1.3; }
+
+.materiais-titulo { text-align: center; color: white; font-size: 1.9em; margin-bottom: 18px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-family: 'Baloo 2', cursive; }
+.materiais-titulo::before { content: "📚 "; }
+.grid-materiais { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-bottom: 26px; }
+.card-material { background: white; border-radius: 20px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: all 0.3s; cursor: pointer; text-decoration: none; color: inherit; display: block; position: relative; overflow: hidden; }
+.card-material:hover { transform: translateY(-8px); box-shadow: 0 16px 36px rgba(0,0,0,0.25); }
+.card-material .ribbon { position: absolute; top: 12px; right: -32px; background: #ef4444; color: white; padding: 5px 38px; transform: rotate(45deg); font-size: 0.72em; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+.card-material .emoji-mat { font-size: 3.6em; margin-bottom: 8px; text-align: center; }
+.card-material .titulo-mat { font-size: 1.25em; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; text-align: center; font-family: 'Baloo 2', cursive; }
+.card-material .desc-mat { color: #666; font-size: 0.92em; line-height: 1.5; text-align: center; }
+.card-material .botao-acessar { display: block; margin-top: 14px; padding: 11px; text-align: center; border-radius: 25px; font-weight: 700; color: white; font-family: 'Baloo 2', cursive; }
+.card-material.roxo { border-top: 6px solid #7c3aed; } .card-material.roxo .botao-acessar { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+.card-material.azul { border-top: 6px solid #2563eb; } .card-material.azul .botao-acessar { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.card-material.amarelo { border-top: 6px solid #f59e0b; } .card-material.amarelo .botao-acessar { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.card-material.verde { border-top: 6px solid #10b981; } .card-material.verde .botao-acessar { background: linear-gradient(135deg, #10b981, #059669); }
+.card-material.rosa { border-top: 6px solid #ec4899; } .card-material.rosa .botao-acessar { background: linear-gradient(135deg, #ec4899, #be185d); }
+.card-material.laranja { border-top: 6px solid #ef4444; } .card-material.laranja .botao-acessar { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+/* Para os pais */
+.pais { border-left: 8px solid #2563eb; }
+.pais h2::before { content: "👨‍👩‍👧 "; }
+.pais p { color: #555; line-height: 1.6; margin-bottom: 10px; }
+.pais .codigo-info { background: #eff6ff; border-radius: 12px; padding: 14px 16px; margin-top: 12px; }
+.pais .codigo-info strong { color: #1e3a8a; }
+.pais .destaque-cod { background: #1e293b; color: #fbbf24; font-family: 'Baloo 2', cursive; padding: 3px 12px; border-radius: 8px; letter-spacing: 1px; display: inline-block; margin: 2px; }
+
+.equipe-box { background: white; border-radius: 20px; padding: 24px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin-bottom: 26px; }
+.equipe-box h3 { color: #7c3aed; margin-bottom: 8px; font-size: 1.3em; font-family: 'Baloo 2', cursive; }
+.equipe { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin-top: 16px; }
+.heroi-card { text-align: center; max-width: 150px; }
+.heroi-emoji { font-size: 3.4em; }
+.heroi-nome { font-weight: 700; color: #1e3a8a; margin-top: 4px; font-family: 'Baloo 2', cursive; }
+.heroi-papel { color: #888; font-size: 0.85em; margin-top: 3px; line-height: 1.3; }
+
+.rodape { text-align: center; color: white; padding: 18px; font-size: 1em; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+
+@media (max-width: 600px) { .hero h1 { font-size: 1.7em; } .materiais-titulo { font-size: 1.4em; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="heroi-grande">🦸</div>
+    <h1>Esquadrão das Palavras</h1>
+    <div class="subtitulo">Material completo para você arrasar na prova de Português!<br>5º ano — Unidade 4: Ação em Quadrinhos</div>
+    <div class="data-prova">Prova: quarta-feira, 03/06</div>
+  </div>
+
+  <div class="bloco-branco alerta-prova">
+    <h2>O que vai cair na prova</h2>
+    <p style="color:#555; line-height:1.6;">Estes são os conteúdos da avaliação (Unidade 4):</p>
+    <div class="lista-conteudos">
+      <div class="item-conteudo"><strong>1)</strong> Interpretação de texto: História em Quadrinhos (HQ)</div>
+      <div class="item-conteudo"><strong>2)</strong> Pronomes demonstrativos (este, esse, aquele)</div>
+      <div class="item-conteudo"><strong>3)</strong> Pronomes indefinidos (alguém, todos, nada...)</div>
+      <div class="item-conteudo"><strong>4)</strong> Pronomes interrogativos (quem, qual, quanto)</div>
+      <div class="item-conteudo"><strong>5)</strong> Usos de "a" e "há"</div>
+      <div class="item-conteudo"><strong>6)</strong> Onomatopeias e características da HQ</div>
+    </div>
+  </div>
+
+  <div class="bloco-branco trilha">
+    <h2>Trilha de Estudo Sugerida</h2>
+    <p style="text-align:center; color:#666; margin-bottom:14px;">Siga esta ordem para aprender melhor:</p>
+    <div class="passos-trilha">
+      <div class="passo"><div class="numero-passo">1</div><div class="nome-passo">🧠 Mapa Mental<br>(visão geral)</div></div>
+      <div class="passo"><div class="numero-passo">2</div><div class="nome-passo">📖 Leitura Guiada<br>(passo a passo)</div></div>
+      <div class="passo"><div class="numero-passo">3</div><div class="nome-passo">📚 Resumo Final<br>(revisão)</div></div>
+      <div class="passo"><div class="numero-passo">4</div><div class="nome-passo">🎮 Jogo V ou F<br>(treino)</div></div>
+      <div class="passo"><div class="numero-passo">5</div><div class="nome-passo">📝 Simulado<br>(teste final)</div></div>
+    </div>
+  </div>
+
+  <h2 class="materiais-titulo">Acesse os Materiais</h2>
+  <div class="grid-materiais">
+
+    <a href="mapa_mental_portugues.html" class="card-material roxo">
+      <div class="emoji-mat">🧠</div>
+      <div class="titulo-mat">1. Mapa Mental</div>
+      <div class="desc-mat">Cards coloridos com todos os conteúdos. Toque em "Ver mais" para abrir os detalhes e fazer um mini-quiz.</div>
+      <div class="botao-acessar">Acessar →</div>
+    </a>
+
+    <a href="leitura_guiada_portugues.html" class="card-material azul">
+      <div class="emoji-mat">📖</div>
+      <div class="titulo-mat">2. Leitura Guiada</div>
+      <div class="desc-mat">7 blocos com explicação, exemplos, dicas e quiz, guiados pelos heróis do Esquadrão. Barra de progresso e estrelas.</div>
+      <div class="botao-acessar">Acessar →</div>
+    </a>
+
+    <a href="resumo_portugues.html" class="card-material amarelo">
+      <div class="emoji-mat">📚</div>
+      <div class="titulo-mat">3. Resumo Final</div>
+      <div class="desc-mat">Linha do tempo, palavras importantes, dicas de prova para decorar e mini-quiz relâmpago. Tudo num lugar!</div>
+      <div class="botao-acessar">Acessar →</div>
+    </a>
+
+    <a href="jogo_vf_portugues.html" class="card-material verde">
+      <div class="emoji-mat">🎮</div>
+      <div class="titulo-mat">4. Jogo V ou F</div>
+      <div class="desc-mat">20 frases sobre a matéria (12 sorteadas por rodada). Diga se é Verdadeiro ou Falso e veja a explicação!</div>
+      <div class="botao-acessar">Jogar →</div>
+    </a>
+
+    <a href="simulado_portugues.html" class="card-material rosa">
+      <div class="ribbon">PROVA!</div>
+      <div class="emoji-mat">📝</div>
+      <div class="titulo-mat">5. Simulado</div>
+      <div class="desc-mat">25 questões inéditas no estilo da prova. Barra de progresso, placar e código para liberar o gabarito.</div>
+      <div class="botao-acessar">Fazer →</div>
+    </a>
+
+    <a href="gabarito_portugues.html" class="card-material laranja">
+      <div class="emoji-mat">📖</div>
+      <div class="titulo-mat">6. Gabarito Comentado</div>
+      <div class="desc-mat">As respostas do simulado com explicação de cada uma: por que está certo, por que as outras erram, e uma dica extra.</div>
+      <div class="botao-acessar">Ver →</div>
+    </a>
+
+  </div>
+
+  <div class="bloco-branco pais">
+    <h2>Para o adulto que acompanha</h2>
+    <p>Este kit foi pensado para a criança estudar com autonomia, mas com um detalhe que ajuda você a acompanhar: o <strong>gabarito do simulado é protegido por um código</strong>.</p>
+    <div class="codigo-info">
+      <p>🔑 <strong>Como funciona o código:</strong></p>
+      <p>Quando a criança termina o simulado, aparece um código no formato <span class="destaque-cod">SIM-X-XX</span> (o número é a quantidade de acertos). Só com esse código (ou com o código mestre <span class="destaque-cod">ADULTO-OK</span>) é possível abrir o Gabarito Comentado.</p>
+      <p style="margin-top:8px;">Assim, a criança faz o simulado com seriedade antes de ver as respostas. Se ela fizer tudo no mesmo aparelho, o gabarito também libera sozinho. 😊</p>
+    </div>
+  </div>
+
+  <div class="equipe-box">
+    <h3>👋 Conheça o Esquadrão das Palavras!</h3>
+    <p style="color:#666;">Estes heróis vão ajudar nesta missão:</p>
+    <div class="equipe">
+      <div class="heroi-card"><div class="heroi-emoji">🦸‍♀️</div><div class="heroi-nome">Capitã Vírgula</div><div class="heroi-papel">Especialista em textos e quadrinhos</div></div>
+      <div class="heroi-card"><div class="heroi-emoji">🦸‍♂️</div><div class="heroi-nome">Super Pronome</div><div class="heroi-papel">Manda nos pronomes</div></div>
+      <div class="heroi-card"><div class="heroi-emoji">🤖</div><div class="heroi-nome">Robô HÁ-A</div><div class="heroi-papel">Decide entre "a" e "há"</div></div>
+    </div>
+  </div>
+
+  <div class="rodape">💪 Bons estudos, herói! Você vai arrasar na prova! 🌟</div>
+</div>
+</body>
+</html>

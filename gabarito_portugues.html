@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Gabarito Comentado - Português 5º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fredoka', sans-serif; }
+body { background: linear-gradient(135deg, #f59e0b 0%, #ec4899 60%, #7c3aed 100%); min-height: 100vh; padding: 20px; }
+.container { max-width: 820px; margin: 0 auto; }
+.header { background: white; border-radius: 22px; padding: 24px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.25); margin-bottom: 18px; border: 5px solid #f59e0b; }
+.header h1 { color: #d97706; font-size: 1.9em; margin-bottom: 6px; font-family: 'Baloo 2', cursive; font-weight: 800; }
+.header .subtitulo { color: #555; font-size: 1.05em; }
+.livro { font-size: 2.8em; display: inline-block; animation: bal 2.5s infinite; }
+@keyframes bal { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+.tabela-rapida { background: white; border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.tabela-rapida h2 { color: #7c3aed; font-family: 'Baloo 2', cursive; margin-bottom: 12px; font-size: 1.2em; }
+.tabela-rapida h2::before { content: "⚡ "; }
+.grade-respostas { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+.resp-rapida { background: #f5f3ff; border-radius: 10px; padding: 8px; text-align: center; border: 2px solid #ddd6fe; }
+.resp-rapida .qn { font-size: 0.75em; color: #888; }
+.resp-rapida .letra { font-family: 'Baloo 2', cursive; font-weight: 700; color: #7c3aed; font-size: 1.2em; }
+
+.questao-coment { background: white; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); border-left: 6px solid #10b981; }
+.cabecalho-questao { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.num-questao { font-family: 'Baloo 2', cursive; font-weight: 700; color: #ec4899; font-size: 1.05em; }
+.resposta-certa { background: #10b981; color: white; padding: 4px 14px; border-radius: 16px; font-weight: 700; font-size: 0.9em; }
+.pergunta-texto { font-weight: 600; color: #333; margin-bottom: 12px; line-height: 1.5; }
+.por-que-certo, .por-que-errado, .dica-extra { padding: 10px 13px; border-radius: 10px; margin-bottom: 8px; font-size: 0.95em; line-height: 1.5; }
+.por-que-certo { background: #d1fae5; color: #065f46; }
+.por-que-certo::before { content: "✅ Por que está certo: "; font-weight: 700; }
+.por-que-errado { background: #fee2e2; color: #991b1b; }
+.por-que-errado::before { content: "❌ Por que as outras erram: "; font-weight: 700; }
+.dica-extra { background: #fef3c7; color: #92400e; }
+.dica-extra::before { content: "💡 Dica extra: "; font-weight: 700; }
+
+.rodape-nav { text-align: center; margin-top: 16px; }
+.btn-voltar { display: inline-block; margin: 6px; padding: 11px 24px; background: white; color: #d97706; border: none; border-radius: 22px; font-weight: 700; cursor: pointer; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-family: 'Baloo 2', cursive; }
+
+@media (max-width: 600px) { .header h1 { font-size: 1.5em; } }
+
+/* Tela de cadeado (controle dos pais) */
+.trava { position: fixed; inset: 0; background: linear-gradient(135deg,#7c3aed 0%,#ec4899 100%); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
+.trava-card { background: white; border-radius: 22px; padding: 30px 24px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,0.35); border: 5px solid #f59e0b; }
+.trava-card .cadeado { font-size: 3.4em; display: block; margin-bottom: 8px; }
+.trava-card h2 { color: #7c3aed; font-family: 'Baloo 2', cursive; font-size: 1.5em; margin-bottom: 10px; }
+.trava-card p { color: #555; line-height: 1.5; margin-bottom: 16px; font-size: 1em; }
+.trava-card input { width: 100%; padding: 13px; border: 3px solid #ddd6fe; border-radius: 14px; font-size: 1.1em; text-align: center; text-transform: uppercase; margin-bottom: 12px; font-family: 'Baloo 2', cursive; letter-spacing: 1px; }
+.trava-card input:focus { outline: none; border-color: #7c3aed; }
+.trava-card button { width: 100%; padding: 13px; background: #10b981; color: white; border: none; border-radius: 14px; font-size: 1.1em; font-weight: 700; cursor: pointer; font-family: 'Baloo 2', cursive; box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
+.trava-card button:active { transform: scale(0.98); }
+.trava-erro { color: #dc2626; font-weight: 600; min-height: 22px; margin-bottom: 6px; font-size: 0.95em; }
+.trava-card .ajuda { font-size: 0.85em; color: #888; margin-top: 14px; line-height: 1.5; }
+.trava-card .voltar-link { display: inline-block; margin-top: 12px; color: #7c3aed; text-decoration: none; font-weight: 600; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="trava" id="trava">
+  <div class="trava-card">
+    <span class="cadeado">🔒</span>
+    <h2>Espaço do Adulto</h2>
+    <p>Este é o gabarito comentado. Para abrir, peça o <strong>código que apareceu no fim do simulado</strong> (parecido com <strong>SIM-22-AB</strong>).</p>
+    <div class="trava-erro" id="trava-erro"></div>
+    <input type="text" id="trava-input" placeholder="Digite o código" maxlength="12" autocomplete="off">
+    <button id="trava-btn">🔓 Liberar gabarito</button>
+    <div class="ajuda">Se a criança fez o simulado neste mesmo aparelho, o gabarito abre sozinho.<br>Código do adulto: <strong>ADULTO-OK</strong></div>
+    <a href="simulado_portugues.html" class="voltar-link">← Voltar ao simulado</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <span class="livro">📖</span>
+    <h1>Gabarito Comentado</h1>
+    <div class="subtitulo">5º ano — As 25 respostas do Simulado, explicadas!</div>
+  </div>
+
+  <div class="tabela-rapida">
+    <h2>Tabela Rápida de Respostas</h2>
+    <div class="grade-respostas" id="grade-respostas"></div>
+  </div>
+
+  <div id="comentarios"></div>
+
+  <div class="rodape-nav">
+    <a href="index.html" class="btn-voltar">🏠 Início</a>
+    <a href="simulado_portugues.html" class="btn-voltar">📝 Voltar ao Simulado</a>
+  </div>
+</div>
+
+<script>
+const letras = ['A','B','C','D'];
+// MESMAS questões do simulado, com comentários
+const gabarito = [
+  {p:'Numa história em quadrinhos, as falas dos personagens aparecem geralmente:', o:['Dentro de balões','No rodapé da página','Numa tabela','Numa legenda de jornal'], c:0,
+   certo:'As falas dos personagens, na HQ, aparecem dentro dos balões de fala.',
+   errado:'Rodapé, tabela e legenda de jornal não são onde ficam as falas dos personagens.',
+   dica:'Existem vários tipos de balão: de fala, de pensamento (nuvenzinha) e de grito.'},
+  {p:'A palavra "BOOM", em letras grandes e fora do balão, é um exemplo de:', o:['Narrador','Onomatopeia','Pronome','Título'], c:1,
+   certo:'Onomatopeia é a palavra que imita um som, como BOOM, POW e GRRRR.',
+   errado:'Narrador conta a história; pronome substitui nomes; título é o nome da obra. Nenhum imita som.',
+   dica:'A onomatopeia costuma vir grande, colorida e fora do balão para dar força à cena.'},
+  {p:'"____ caderno aqui na minha mão é seu?" O pronome correto (perto de quem fala) é:', o:['Aquele','Esse','Este','Aquilo'], c:2,
+   certo:'O caderno está na mão de quem fala, então usamos "este" (perto de quem fala).',
+   errado:'"Aquele/aquilo" é para algo longe; "esse" é para algo perto de quem ouve.',
+   dica:'Macete: "esTe" tem T de "Tô aqui pertinho de mim".'},
+  {p:'Qual frase tem um pronome INDEFINIDO?', o:['Quem chegou cedo?','Alguém ligou para você.','Aquela casa é azul.','Quantos anos você tem?'], c:1,
+   certo:'"Alguém" é indefinido: fala de uma pessoa de forma vaga, sem dizer quem.',
+   errado:'"Quem" e "Quantos" são interrogativos (perguntam); "Aquela" é demonstrativo (posição).',
+   dica:'Indefinidos: alguém, ninguém, algo, tudo, nada, todos, alguns, vários, cada...'},
+  {p:'"____ você comprou esse livro?" Para perguntar sobre uma pessoa, usamos:', o:['Quem','Este','Algo','Cada'], c:0,
+   certo:'"Quem" é o pronome interrogativo que pergunta sobre uma pessoa.',
+   errado:'"Este" mostra posição; "algo" e "cada" são indefinidos, não perguntam.',
+   dica:'Interrogativos no início + ponto de interrogação no fim = é pergunta!'},
+  {p:'"____ dois anos não viajo para a praia." Complete corretamente:', o:['A','Há','Ah','As'], c:1,
+   certo:'É tempo passado, então "Há" (com H). Dá para trocar por "Faz dois anos".',
+   errado:'"A" é para futuro/direção; "Ah" é interjeição; "As" é artigo no plural.',
+   dica:'Truque: se troca por FAZ ou TEM, é "há" com H.'},
+  {p:'Em "Há muitos animais na floresta", a palavra "há" tem o sentido de:', o:['Existir','Direção','Futuro','Lugar'], c:0,
+   certo:'Aqui "há" significa existir (dá para trocar por "Existem / Tem muitos animais").',
+   errado:'Direção, futuro e lugar são sentidos do "a" (sem H), não desse "há".',
+   dica:'"Há" tem só dois sentidos: tempo passado OU existir.'},
+  {p:'"A bola está LONGE dos dois meninos." O pronome demonstrativo correto é:', o:['Esta','Essa','Aquela','Isto'], c:2,
+   certo:'Algo longe dos dois que conversam = "aquela".',
+   errado:'"Esta" é perto de quem fala; "essa" é perto de quem ouve; "isto" também é perto de quem fala.',
+   dica:'Pense em distância: este (perto de mim) → esse (perto de você) → aquele (longe).'},
+  {p:'Qual destas palavras é um pronome INTERROGATIVO?', o:['Ninguém','Tudo','Qual','Aquele'], c:2,
+   certo:'"Qual" serve para fazer perguntas, é interrogativo. Ex: Qual é o seu nome?',
+   errado:'"Ninguém" e "tudo" são indefinidos; "aquele" é demonstrativo.',
+   dica:'Interrogativos: quem, que, qual, quais, quanto, quanta, quantos, quantas.'},
+  {p:'"O ônibus chega daqui ____ dez minutos." (algo futuro). Complete:', o:['Há','A','Ah','Há de'], c:1,
+   certo:'É algo que vai acontecer (futuro), então "a" (daqui a dez minutos).',
+   errado:'"Há" é passado; "Ah" é interjeição; "Há de" muda o sentido da frase.',
+   dica:'Setinha: "a" aponta pra frente (futuro) ➡️, "há" aponta pra trás (passado) ⬅️.'},
+  {p:'A principal diferença entre a HQ e o cartum é que o cartum:', o:['Conta uma história longa','Mostra só uma cena com uma crítica','Nunca tem desenhos','Só usa onomatopeias'], c:1,
+   certo:'O cartum mostra uma única cena, com humor e uma crítica de comportamento.',
+   errado:'Quem conta história longa é a HQ; cartum tem desenhos, sim; e não usa só onomatopeias.',
+   dica:'HQ = vários quadros contando uma história. Cartum = uma cena só.'},
+  {p:'"Nenhum dos meus amigos veio à festa." A palavra "nenhum" é um pronome:', o:['Interrogativo','Demonstrativo','Indefinido','Não é pronome'], c:2,
+   certo:'"Nenhum" indica quantidade de forma vaga (zero), por isso é indefinido.',
+   errado:'Não faz pergunta (não é interrogativo) nem mostra posição (não é demonstrativo).',
+   dica:'Outros parecidos: algum, todo, vários, certo, qualquer — todos indefinidos.'},
+  {p:'"____ menina ali do outro lado da rua é a Flávia?" (longe). Complete:', o:['Esta','Essa','Aquela','Isto'], c:2,
+   certo:'A menina está longe (do outro lado da rua), então "aquela".',
+   errado:'"Esta/isto" é perto de quem fala; "essa" é perto de quem ouve.',
+   dica:'"Ali" e "lá" são pistas de distância: combinam com aquele/aquela.'},
+  {p:'Em qual frase "há" foi usado para indicar TEMPO PASSADO?', o:['Há um gato no telhado','Há comida na geladeira','Há três dias não chove','Há livros na estante'], c:2,
+   certo:'"Há três dias" indica tempo já decorrido (passado) — dá para trocar por "Faz três dias".',
+   errado:'Nas outras, "há" significa existir (tem gato, tem comida, tem livros).',
+   dica:'Se vier acompanhado de tempo (dias, anos, horas), costuma ser o "há" de passado.'},
+  {p:'"____ alunos ainda não entregaram o trabalho." Qual indefinido completa bem a frase?', o:['Quem','Certos','Aquele','Este'], c:1,
+   certo:'"Certos" é indefinido e indica uma quantidade imprecisa de alunos.',
+   errado:'"Quem" pergunta; "aquele/este" mostram posição (demonstrativos).',
+   dica:'"Certos alunos" = alguns alunos, sem dizer exatamente quais.'},
+  {p:'"____ tempo demora para chegar aqui?" Para perguntar sobre quantidade de tempo, usamos:', o:['Quem','Quanto','Esse','Algo'], c:1,
+   certo:'"Quanto" é interrogativo e pergunta sobre quantidade (de tempo, aqui).',
+   errado:'"Quem" pergunta sobre pessoa; "esse" mostra posição; "algo" é indefinido.',
+   dica:'"Quanto" muda conforme o gênero/número: quanto, quanta, quantos, quantas.'},
+  {p:'Qual frase está escrita do jeito CORRETO?', o:['Há dois dias atrás cheguei','Há dois dias cheguei','A dois dias cheguei','Ha dois dias cheguei'], c:1,
+   certo:'"Há dois dias cheguei": "há" com H e acento, e sem "atrás" (que seria repetição).',
+   errado:'"Atrás" repete a ideia de passado; "A dois dias" usa o "a" errado; "Ha" está sem acento.',
+   dica:'"Há" já significa passado. Nunca escreva "há ... atrás".'},
+  {p:'"Todos devem participar da atividade." A palavra "todos" é um pronome:', o:['Indefinido','Interrogativo','Demonstrativo','Onomatopeia'], c:0,
+   certo:'"Todos" indica quantidade de forma geral/imprecisa: é indefinido.',
+   errado:'Não pergunta (interrogativo), não mostra posição (demonstrativo) e não imita som (onomatopeia).',
+   dica:'"Todos", "tudo" e "todo" são indefinidos bem comuns em prova.'},
+  {p:'Sobre as histórias em quadrinhos, é CORRETO afirmar que:', o:['As imagens só enfeitam o texto','Texto e imagem juntos completam o sentido','Os balões confundem o leitor','A pontuação não importa'], c:1,
+   certo:'Na HQ, texto e imagem trabalham JUNTOS para construir o sentido da história.',
+   errado:'As imagens não só enfeitam; os balões ajudam (não confundem); e a pontuação dá expressividade.',
+   dica:'Reticências (...), exclamação (!) e interrogação (?) dão emoção à HQ.'},
+  {p:'Se eu posso trocar a palavra da frase por "tem" ou "faz", devo escrever:', o:['A (sem H)','Há (com H)','Ah','As'], c:1,
+   certo:'Esse é o macete: se troca por "tem" ou "faz", é "há" com H.',
+   errado:'"A" não é trocado por tem/faz; "Ah" e "As" são outra coisa.',
+   dica:'tem → existir · faz → tempo passado. Os dois pedem "há".'},
+  {p:'"____ livro interessante! Sobre o que ele fala?" Que pronome interrogativo inicia a pergunta?', o:['Que','Nada','Aquele','Cada'], c:0,
+   certo:'"Que" é interrogativo e inicia perguntas/exclamações: "Que livro interessante!".',
+   errado:'"Nada" e "cada" são indefinidos; "aquele" é demonstrativo.',
+   dica:'"Que" e "quem" são interrogativos que não mudam (invariáveis).'},
+  {p:'"Me empresta ____ tubo de cola que está aí com você?" Complete (perto de quem ouve):', o:['este','esse','aquele','aquilo'], c:1,
+   certo:'O tubo está com quem ouve ("aí com você"), então "esse".',
+   errado:'"Este" é perto de quem fala; "aquele/aquilo" é longe dos dois.',
+   dica:'A palavra "aí" é pista de "esse" (perto de quem ouve).'},
+  {p:'Em "Daqui a cem anos saberei a resposta", a expressão "daqui a" indica:', o:['Tempo passado','Tempo futuro','Lugar fixo','Existência'], c:1,
+   certo:'"Daqui a cem anos" aponta para o futuro (algo que ainda vai acontecer).',
+   errado:'Passado seria "há"; não indica lugar fixo nem existência aqui.',
+   dica:'"Daqui a" sempre olha pra frente, para o futuro.'},
+  {p:'"____ pessoas estão inscritas na competição de desenho?" Complete com o interrogativo certo:', o:['Quantas','Essas','Algumas','Nenhumas'], c:0,
+   certo:'"Quantas" é interrogativo e pergunta sobre a quantidade de pessoas.',
+   errado:'"Essas" é demonstrativo; "algumas" é indefinido; "nenhumas" não cabe numa pergunta assim.',
+   dica:'"Quantas pessoas?" pede resposta com número — é pergunta de quantidade.'},
+  {p:'Numa HQ, quando aparece um texto explicando a cena sem ser fala de personagem, esse papel é do:', o:['Balão de grito','Narrador','Cartum','Til'], c:1,
+   certo:'O narrador é quem explica a cena sem ser a fala direta de um personagem.',
+   errado:'Balão de grito é fala; cartum é outro gênero; til é o sinal (~).',
+   dica:'Lembre: na HQ o narrador é opcional — pode existir ou não.'}
+];
+
+// ===== Controle dos pais: trava do gabarito =====
+// Libera se: feito no mesmo aparelho (localStorage) OU código SIM-X-XX correto OU ADULTO-OK
+function liberar(){
+  document.getElementById('trava').style.display='none';
+  if(!document.getElementById('comentarios').dataset.montado){ montar(); }
+}
+function tentarLiberar(){
+  const erro = document.getElementById('trava-erro');
+  const v = (document.getElementById('trava-input').value||'').trim().toUpperCase();
+  let salvo=''; try{ salvo=(localStorage.getItem('sim_port5ano_cod')||'').toUpperCase(); }catch(e){}
+  if(v==='ADULTO-OK' || (salvo && v===salvo)){ liberar(); return; }
+  // Aceita qualquer código no formato SIM-NN-XX (o número é a quantidade de acertos)
+  if(/^SIM-\d{1,2}-[A-Z]{2}$/.test(v)){ liberar(); return; }
+  erro.textContent='Código não confere. Confira no fim do simulado.';
+}
+// Auto-liberar se foi feito no mesmo aparelho
+(function(){
+  let salvo=''; try{ salvo=localStorage.getItem('sim_port5ano_cod')||''; }catch(e){}
+  if(salvo){ liberar(); }
+})();
+document.getElementById('trava-btn').addEventListener('click', tentarLiberar);
+document.getElementById('trava-input').addEventListener('keydown', function(e){ if(e.key==='Enter'){ tentarLiberar(); } });
+
+function montar(){
+  document.getElementById('comentarios').dataset.montado='1';
+  const grade = document.getElementById('grade-respostas');
+  const com = document.getElementById('comentarios');
+  gabarito.forEach((q, i)=>{
+    const r = document.createElement('div');
+    r.className='resp-rapida';
+    r.innerHTML = `<div class="qn">${i+1}</div><div class="letra">${letras[q.c]}</div>`;
+    grade.appendChild(r);
+
+    const d = document.createElement('div');
+    d.className='questao-coment';
+    d.innerHTML = `
+      <div class="cabecalho-questao">
+        <span class="num-questao">Questão ${i+1}</span>
+        <span class="resposta-certa">Resposta: ${letras[q.c]}) ${q.o[q.c]}</span>
+      </div>
+      <div class="pergunta-texto">${q.p}</div>
+      <div class="por-que-certo">${q.certo}</div>
+      <div class="por-que-errado">${q.errado}</div>
+      <div class="dica-extra">${q.dica}</div>`;
+    com.appendChild(d);
+  });
+}
+// montar() agora só é chamado quando a trava é liberada (acima)
+
+</script>
+</body>
+</html>
